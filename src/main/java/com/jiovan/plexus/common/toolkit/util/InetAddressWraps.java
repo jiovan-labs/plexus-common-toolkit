@@ -42,6 +42,33 @@ import com.jiovan.plexus.common.toolkit.constant.RegexVariantConst;
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public abstract class InetAddressWraps {
     /**
+     * Find the first displayable IP address from the given addresses.
+     * Blank, unspecified, loopback and link-local addresses are ignored.
+     *
+     * @param addresses the candidate addresses
+     *
+     * @return the first displayable address, or null if none found
+     */
+    @Nullable
+    @SuppressWarnings("DataFlowIssue")
+    public static String findDisplayableAddress(@Nullable String[] addresses) {
+        if (ArrayUtils.isEmpty(addresses)) {
+            return null;
+        }
+        for (String address : addresses) {
+            if (StringUtils.isBlank(address)) {
+                continue;
+            }
+            InetAddress inetAddress = getInetAddressByName(address);
+            if (inetAddress == null || inetAddress.isAnyLocalAddress() || inetAddress.isLoopbackAddress() || inetAddress.isLinkLocalAddress()) {
+                continue;
+            }
+            return address;
+        }
+        return null;
+    }
+
+    /**
      * Get InetAddress from byte array address without host name.
      *
      * @param address the raw IP address in network byte order
