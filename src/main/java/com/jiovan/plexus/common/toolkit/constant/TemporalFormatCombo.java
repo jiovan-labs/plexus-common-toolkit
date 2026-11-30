@@ -28,9 +28,25 @@ import java.util.stream.Stream;
  */
 @SuppressWarnings("unused")
 public abstract class TemporalFormatCombo {
-    public static final String[] DATE_FORMATS = new String[]{TemporalFormatConst.ISO_YYYYMMDD, TemporalFormatConst.EUR_YYYYMMDD, TemporalFormatConst.EUR_MMDDYYYY, TemporalFormatConst.RAW_YYYYMMDD};
-    public static final String[] DATETIME_FORMATS = new String[]{TemporalFormatConst.ISO_YYYYMMDD_HHMMSS, TemporalFormatConst.EUR_YYYYMMDD_HHMMSS, TemporalFormatConst.EUR_MMDDYYYY_HHMMSS, TemporalFormatConst.RAW_YYYYMMDD_HHMMSS};
-    public static final String[] TIME_FORMATS = new String[]{TemporalFormatConst.ISO_HHMMSS, TemporalFormatConst.RAW_HHMMSS};
+    public static final String[] DATE_FORMATS = new String[]{
+        TemporalFormatConst.ISO_YYYYMMDD,
+        TemporalFormatConst.EUR_YYYYMMDD,
+        TemporalFormatConst.EUR_MMDDYYYY,
+        TemporalFormatConst.RAW_YYYYMMDD,
+    };
 
-    public static final String[] ALL_DATETIME_DATES = Stream.concat(Arrays.stream(DATETIME_FORMATS), Arrays.stream(DATE_FORMATS)).toArray(String[]::new);
+    public static final String[] DATETIME_FORMATS = new String[]{
+        TemporalFormatConst.ISO_YYYYMMDD_HHMMSS,
+        TemporalFormatConst.ISO_YYYYMMDD_HHMM,
+        TemporalFormatConst.EUR_YYYYMMDD_HHMMSS,
+        TemporalFormatConst.EUR_YYYYMMDD_HHMM,
+        TemporalFormatConst.EUR_MMDDYYYY_HHMMSS,
+        TemporalFormatConst.EUR_MMDDYYYY_HHMM,
+        TemporalFormatConst.RAW_YYYYMMDD_HHMMSS,
+        TemporalFormatConst.RAW_YYYYMMDD_HHMM,
+    };
+
+    public static final String[] DATETIME_DATE_FORMATS = Stream.concat(Arrays.stream(DATETIME_FORMATS), Arrays.stream(DATE_FORMATS)).toArray(String[]::new);
+
+    public static final String[] TIME_FORMATS = new String[]{TemporalFormatConst.ISO_HHMMSS, TemporalFormatConst.RAW_HHMMSS};
 }

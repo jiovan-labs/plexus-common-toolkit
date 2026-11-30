@@ -1016,6 +1016,27 @@ public abstract class LocalDateWraps {
     }
 
     /**
+     * Parses date time guessing from the given text, falling back to the day start
+     * date time when the text can only be parsed as a date.
+     *
+     * @param dateTime The date and time, or a date
+     *
+     * @return the parsed value, or null when parsing fails
+     */
+    @Nullable
+    public static LocalDateTime parseDateTimeDateGuessing(@Nullable String dateTime) {
+        LocalDateTime time = parseDateTimeWithFormats(dateTime, TemporalFormatCombo.DATETIME_FORMATS);
+        if (time != null) {
+            return time;
+        }
+        LocalDate date = parseDateWithFormats(dateTime, TemporalFormatCombo.DATE_FORMATS);
+        if (date != null) {
+            return getDayStartDateTime(date);
+        }
+        return null;
+    }
+
+    /**
      * Parses date time with formats from the given text.
      *
      * @param dateTime The date and time

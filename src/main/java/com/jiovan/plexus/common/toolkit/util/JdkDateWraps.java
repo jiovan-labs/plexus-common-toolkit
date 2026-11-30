@@ -925,6 +925,19 @@ public abstract class JdkDateWraps {
     }
 
     /**
+     * Parses a date and time by guessing the format, falling back to the start of
+     * the day when only a date can be parsed.
+     *
+     * @param dateTime The date and time text, or a date text
+     *
+     * @return the parsed date and time, or null when the format cannot be inferred
+     */
+    @Nullable
+    public static Date parseDateTimeDateGuessing(@Nullable String dateTime) {
+        return LocalDateWraps.toJdkDate(LocalDateWraps.parseDateTimeDateGuessing(dateTime));
+    }
+
+    /**
      * Returns a date that plus amount with the given data field
      *
      * @param date The date, not null

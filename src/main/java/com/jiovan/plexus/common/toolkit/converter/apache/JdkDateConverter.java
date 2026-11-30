@@ -41,7 +41,7 @@ import lombok.Setter;
 @Setter
 @SuppressWarnings("unused")
 public class JdkDateConverter extends DateTimeConverter<Date> {
-    private String[] formats = TemporalFormatCombo.ALL_DATETIME_DATES;
+    private String[] formats = TemporalFormatCombo.DATETIME_DATE_FORMATS;
 
     /**
      * Creates a converter with the given default value.
