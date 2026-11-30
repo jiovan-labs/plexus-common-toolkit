@@ -47,10 +47,6 @@ public abstract class HttpMimeConst {
     public static final String XHTML_XML = "xhtml+xml";    // $NON-NLS-1$
     public static final String XML = "xml";    // $NON-NLS-1$
 
-    public static final String IMAGE_GIF = "image/gif";    // $NON-NLS-1$
-    public static final String IMAGE_JPEG = "image/jpeg";    // $NON-NLS-1$
-    public static final String IMAGE_PNG = "image/png";    // $NON-NLS-1$
-
     public static final String MULTIPART_FORM_DATA = "multipart/form-data";    // $NON-NLS-1$
     public static final String MULTIPART_MIXED = "multipart/mixed";    // $NON-NLS-1$
     public static final String MULTIPART_RELATED = "multipart/related";    // $NON-NLS-1$

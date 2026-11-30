@@ -21,7 +21,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.jiovan.plexus</groupId>
-    <artifactId>plexus-common-tolkit</artifactId>
+    <artifactId>plexus-common-toolkit</artifactId>
     <version>4.0.0</version>
 
     <name>${project.artifactId}</name>

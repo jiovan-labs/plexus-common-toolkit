@@ -31,33 +31,34 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 @SuppressWarnings("unused")
-public enum OfficeMimeType implements ValueEnum<String> {
-    WORD_DOC("application/msword"),    // $NON-NLS-1$
-    WORD_DOT("application/msword"),    // $NON-NLS-1$
-    WORD_DOCX("application/vnd.openxmlformats-officedocument.wordprocessingml.document"),    // $NON-NLS-1$
-    WORD_DOTX("application/vnd.openxmlformats-officedocument.wordprocessingml.template"),    // $NON-NLS-1$
-    WORD_DOCM("application/vnd.ms-word.document.macroEnabled.12"),    // $NON-NLS-1$
-    WORD_DOTM("application/vnd.ms-word.template.macroEnabled.12"),    // $NON-NLS-1$
-    EXCEL_XLS("application/vnd.ms-excel"),    // $NON-NLS-1$
-    EXCEL_XLT("application/vnd.ms-excel"),    // $NON-NLS-1$
-    EXCEL_XLA("application/vnd.ms-excel"),    // $NON-NLS-1$
-    EXCEL_XLSX("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),    // $NON-NLS-1$
-    EXCEL_XLTX("application/vnd.openxmlformats-officedocument.spreadsheetml.template"),    // $NON-NLS-1$
-    EXCEL_XLSM("application/vnd.ms-excel.sheet.macroEnabled.12"),    // $NON-NLS-1$
-    EXCEL_XLTM("application/vnd.ms-excel.template.macroEnabled.12"),    // $NON-NLS-1$
-    EXCEL_XLAM("application/vnd.ms-excel.addin.macroEnabled.12"),    // $NON-NLS-1$
-    EXCEL_XLSB("application/vnd.ms-excel.sheet.binary.macroEnabled.12"),    // $NON-NLS-1$
-    POWERPOINT_PPT("application/vnd.ms-powerpoint"),    // $NON-NLS-1$
-    POWERPOINT_POT("application/vnd.ms-powerpoint"),    // $NON-NLS-1$
-    POWERPOINT_PPS("application/vnd.ms-powerpoint"),    // $NON-NLS-1$
-    POWERPOINT_PPA("application/vnd.ms-powerpoint"),    // $NON-NLS-1$
-    POWERPOINT_PPTX("application/vnd.openxmlformats-officedocument.presentationml.presentation"),    // $NON-NLS-1$
-    POWERPOINT_POTX("application/vnd.openxmlformats-officedocument.presentationml.template"),    // $NON-NLS-1$
-    POWERPOINT_PPSX("application/vnd.openxmlformats-officedocument.presentationml.slideshow"),    // $NON-NLS-1$
-    POWERPOINT_PPAM("application/vnd.ms-powerpoint.addin.macroEnabled.12"),    // $NON-NLS-1$
-    POWERPOINT_PPTM("application/vnd.ms-powerpoint.presentation.macroEnabled.12"),    // $NON-NLS-1$
-    POWERPOINT_POTM("application/vnd.ms-powerpoint.template.macroEnabled.12"),    // $NON-NLS-1$
-    POWERPOINT_PPSM("application/vnd.ms-powerpoint.slideshow.macroEnabled.12");    // $NON-NLS-1$
+public enum OfficeMimeType implements KeyValueEnum<String, String> {
+    WORD_DOC("doc", "application/msword"),    // $NON-NLS-1$ // $NON-NLS-2$
+    WORD_DOT("dot", "application/msword"),    // $NON-NLS-1$ // $NON-NLS-2$
+    WORD_DOCX("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),    // $NON-NLS-1$ // $NON-NLS-2$
+    WORD_DOTX("dotx", "application/vnd.openxmlformats-officedocument.wordprocessingml.template"),    // $NON-NLS-1$ // $NON-NLS-2$
+    WORD_DOCM("docm", "application/vnd.ms-word.document.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    WORD_DOTM("dotm", "application/vnd.ms-word.template.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLS("xls", "application/vnd.ms-excel"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLT("xlt", "application/vnd.ms-excel"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLA("xla", "application/vnd.ms-excel"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLSX("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLTX("xltx", "application/vnd.openxmlformats-officedocument.spreadsheetml.template"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLSM("xlsm", "application/vnd.ms-excel.sheet.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLTM("xltm", "application/vnd.ms-excel.template.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLAM("xlam", "application/vnd.ms-excel.addin.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    EXCEL_XLSB("xlsb", "application/vnd.ms-excel.sheet.binary.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_PPT("ppt", "application/vnd.ms-powerpoint"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_POT("pot", "application/vnd.ms-powerpoint"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_PPS("pps", "application/vnd.ms-powerpoint"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_PPA("ppa", "application/vnd.ms-powerpoint"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_PPTX("pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_POTX("potx", "application/vnd.openxmlformats-officedocument.presentationml.template"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_PPSX("ppsx", "application/vnd.openxmlformats-officedocument.presentationml.slideshow"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_PPAM("ppam", "application/vnd.ms-powerpoint.addin.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_PPTM("pptm", "application/vnd.ms-powerpoint.presentation.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_POTM("potm", "application/vnd.ms-powerpoint.template.macroEnabled.12"),    // $NON-NLS-1$ // $NON-NLS-2$
+    POWERPOINT_PPSM("ppsm", "application/vnd.ms-powerpoint.slideshow.macroEnabled.12");    // $NON-NLS-1$ // $NON-NLS-2$
 
+    private final String key;
     private final String value;
 }
