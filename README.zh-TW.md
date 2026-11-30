@@ -2,7 +2,7 @@
 
 # Plexus 通用工具包
 
-玖漫 plexus-common-tolkit 是面向 Java 體系的工具類集合，其中的類被視為足夠通用，因而值得納入各類工具庫。
+玖漫 plexus-common-toolkit 是面向 Java 體系的工具類集合，其中的類被視為足夠通用，因而值得納入各類工具庫。
 
 ## 快速開始
 
@@ -12,7 +12,7 @@
 
 <dependency>
     <groupId>com.jiovan.plexus</groupId>
-    <artifactId>plexus-common-tolkit</artifactId>
+    <artifactId>plexus-common-toolkit</artifactId>
     <version>LATEST</version>
 </dependency>
 ```
@@ -36,7 +36,7 @@
 
 ## 文件
 
-- GitHub：https://github.com/jiovan-labs/plexus-common-tolkit
+- GitHub：https://github.com/jiovan-labs/plexus-common-toolkit
 
 ## 環境要求
 

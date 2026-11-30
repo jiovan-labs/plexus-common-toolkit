@@ -2,7 +2,7 @@
 
 # Plexus Common Toolkit
 
-Jiovan plexus-common-tolkit is a package of utility classes for the java hierarchy, or are considered to be so standard as to justify existence in many other utilities.
+Jiovan plexus-common-toolkit is a package of utility classes for the java hierarchy, or are considered to be so standard as to justify existence in many other utilities.
 
 ## Quickstart
 
@@ -12,7 +12,7 @@ Jiovan plexus-common-tolkit is a package of utility classes for the java hierarc
 
 <dependency>
     <groupId>com.jiovan.plexus</groupId>
-    <artifactId>plexus-common-tolkit</artifactId>
+    <artifactId>plexus-common-toolkit</artifactId>
     <version>LATEST</version>
 </dependency>
 ```
@@ -36,7 +36,7 @@ Jiovan plexus-common-tolkit is a package of utility classes for the java hierarc
 
 ## Document
 
-- Github: https://github.com/jiovan-labs/plexus-common-tolkit
+- Github: https://github.com/jiovan-labs/plexus-common-toolkit
 
 ## Requirement
 
