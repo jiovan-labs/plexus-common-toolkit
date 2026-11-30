@@ -33,6 +33,7 @@ import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang3.StringUtils;
 import com.jiovan.plexus.common.toolkit.constant.CharVariantConst;
 import com.jiovan.plexus.common.toolkit.constant.RegexVariantConst;
+import com.jiovan.plexus.common.toolkit.structure.BufferedImageStruct;
 
 
 /**
@@ -44,6 +45,8 @@ import com.jiovan.plexus.common.toolkit.constant.RegexVariantConst;
  */
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public abstract class Base64UtilsWraps {
+    private static final Pattern IMAGE_PATTERN = Pattern.compile(RegexVariantConst.BASE64_IMAGE, Pattern.CASE_INSENSITIVE);
+
     /**
      * Decode Base64 encoded string to UTF-8 string.
      *
@@ -116,175 +119,248 @@ public abstract class Base64UtilsWraps {
     }
 
     /**
-     * Save Base64 encoded image to output stream with optional resizing.
+     * Decodes a Base64 encoded image data URI to a raw image and its format name.
+     *
+     * @param base64 the Base64 encoded image data (with data URI prefix)
+     *
+     * @return the decoded image structure, or null when the input is not a valid image data URI
+     *
+     * @throws IOException if an I/O error occurs while reading the image
+     */
+    @Nullable
+    public static BufferedImageStruct decodeToImage(@Nullable String base64) throws IOException {
+        byte[] imageBytes = decodeToImageBytes(base64);
+        if (imageBytes == null) {
+            return null;
+        }
+        String formatName = detectImageFormat(base64);
+        if (StringUtils.isBlank(formatName)) {
+            return null;
+        }
+        return new BufferedImageStruct(ImageIO.read(new ByteArrayInputStream(imageBytes)), formatName);
+    }
+
+    /**
+     * Decodes a Base64 encoded image data URI quietly (suppresses exceptions).
+     *
+     * @param base64 the Base64 encoded image data (with data URI prefix)
+     *
+     * @return the decoded image structure, or null when the input is invalid or an error occurs
+     */
+    @Nullable
+    public static BufferedImageStruct decodeToImageQuietly(@Nullable String base64) {
+        try {
+            return decodeToImage(base64);
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    /**
+     * Decodes a Base64 encoded image data URI to the raw image bytes.
+     *
+     * @param base64 the Base64 encoded image data (with data URI prefix)
+     *
+     * @return the decoded image bytes, or null when the input is not a valid image data URI
+     */
+    @Nullable
+    public static byte[] decodeToImageBytes(@Nullable String base64) {
+        Matcher matcher = matchImageData(base64);
+        return matcher == null ? null : Base64.decodeBase64(StringUtils.substring(base64, matcher.end()));
+    }
+
+    /**
+     * Detects the ImageIO format name declared in a Base64 encoded image data URI.
+     *
+     * @param base64 the Base64 encoded image data (with data URI prefix)
+     *
+     * @return the format name, or null when the input is not a valid image data URI
+     */
+    @Nullable
+    public static String detectImageFormat(@Nullable String base64) {
+        if (StringUtils.isBlank(base64)) {
+            return null;
+        }
+        Matcher matcher = matchImageData(base64);
+        if (matcher == null) {
+            return null;
+        }
+        return StringUtils.substring(base64, base64.indexOf(CharVariantConst.SLASH, matcher.start()) + 1, base64.indexOf(CharVariantConst.SEMICOLON, matcher.start()));
+    }
+
+    @Nullable
+    public static Matcher matchImageData(@Nullable String base64) {
+        if (StringUtils.isBlank(base64)) {
+            return null;
+        }
+        Matcher matcher = IMAGE_PATTERN.matcher(base64);
+        return matcher.lookingAt() && matcher.end() < base64.length() ? matcher : null;
+    }
+
+    /**
+     * Write Base64 encoded image to output stream with optional resizing.
      * Supports data URI format (e.g., "data:image/png;base64,...").
      *
      * @param base64 the Base64 encoded image data (with data URI prefix)
      * @param stream the output stream to write the image
-     * @param width the target width, or null to keep original size
-     * @param height the target height, or null to keep original size
+     * @param width the target width, or null/non-positive to keep the original size
+     * @param height the target height, or null/non-positive to keep the original size
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      *
      * @throws IOException if an I/O error occurs
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static boolean saveImage(@Nullable String base64, @Nullable ImageOutputStream stream, @Nullable Integer width, @Nullable Integer height) throws IOException {
-        if (StringUtils.isBlank(base64) || stream == null || NumberUtilsWraps.anyNotPositive(width, height)) {
+    public static boolean writeImage(@Nullable String base64, @Nullable ImageOutputStream stream, @Nullable Integer width, @Nullable Integer height) throws IOException {
+        if (StringUtils.isBlank(base64) || stream == null) {
             return false;
         }
-        Pattern pattern = Pattern.compile(RegexVariantConst.BASE64_IMAGE, Pattern.CASE_INSENSITIVE);
-        Matcher matcher = pattern.matcher(base64);
-        if (!matcher.matches() || matcher.end() >= base64.length()) {
+        BufferedImageStruct imageStruct = decodeToImage(base64);
+        if (imageStruct == null || imageStruct.getImage() == null) {
             return false;
         }
-        String formatName = StringUtils.substring(base64, base64.indexOf(CharVariantConst.SLASH, matcher.start()) + 1, base64.indexOf(CharVariantConst.SEMICOLON, matcher.start()));
-        String imageData = StringUtils.substring(base64, matcher.end());
-        byte[] imageBytes = Base64.decodeBase64(imageData);
-        BufferedImage originImage = ImageIO.read(new ByteArrayInputStream(imageBytes));
-        BufferedImage targetImage = new BufferedImage(width, height, originImage.getType());
-        if (NumberUtilsWraps.allPositive(width, height)) {
-            targetImage.getGraphics().drawImage(originImage, 0, 0, width, height, null);
-        } else {
-            targetImage.getGraphics().drawImage(originImage, 0, 0, null);
-        }
-        ImageIO.write(targetImage, formatName, stream);
+        BufferedImage originImage = imageStruct.getImage();
+        int targetWidth = NumberUtilsWraps.isPositive(width) ? width : originImage.getWidth();
+        int targetHeight = NumberUtilsWraps.isPositive(height) ? height : originImage.getHeight();
+        BufferedImage targetImage = new BufferedImage(targetWidth, targetHeight, originImage.getType());
+        targetImage.getGraphics().drawImage(originImage, 0, 0, targetWidth, targetHeight, null);
+        ImageIO.write(targetImage, imageStruct.getFormat(), stream);
         return true;
     }
 
     /**
-     * Save Base64 encoded image to file without resizing.
+     * Write Base64 encoded image to file without resizing.
      *
      * @param base64 the Base64 encoded image data
      * @param file the target file
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      *
      * @throws IOException if an I/O error occurs
      */
-    public static boolean saveImage(@Nullable String base64, @Nullable File file) throws IOException {
-        return saveImage(base64, file, false, null, null);
+    public static boolean writeImage(@Nullable String base64, @Nullable File file) throws IOException {
+        return writeImage(base64, file, false, null, null);
     }
 
     /**
-     * Save Base64 encoded image to file without resizing.
+     * Write Base64 encoded image to file without resizing.
      *
      * @param base64 the Base64 encoded image data
      * @param file the target file
      * @param append whether to append to existing file
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      *
      * @throws IOException if an I/O error occurs
      */
-    public static boolean saveImage(@Nullable String base64, @Nullable File file, boolean append) throws IOException {
-        return saveImage(base64, file, append, null, null);
+    public static boolean writeImage(@Nullable String base64, @Nullable File file, boolean append) throws IOException {
+        return writeImage(base64, file, append, null, null);
     }
 
     /**
-     * Save Base64 encoded image to file with optional resizing.
+     * Write Base64 encoded image to file with optional resizing.
      *
      * @param base64 the Base64 encoded image data
      * @param file the target file
      * @param append whether to append to existing file
-     * @param width the target width, or null to keep original size
-     * @param height the target height, or null to keep original size
+     * @param width the target width, or null/non-positive to keep the original size
+     * @param height the target height, or null/non-positive to keep the original size
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      *
      * @throws IOException if an I/O error occurs
      */
-    public static boolean saveImage(@Nullable String base64, @Nullable File file, boolean append, @Nullable Integer width, @Nullable Integer height) throws IOException {
+    public static boolean writeImage(@Nullable String base64, @Nullable File file, boolean append, @Nullable Integer width, @Nullable Integer height) throws IOException {
         if (StringUtils.isBlank(base64) || file == null) {
             return false;
         }
         FileUtilsWraps.forceMkdirParent(file, !append);
-        return saveImage(base64, FileUtilsWraps.openImageOutputStream(file, true), width, height);
+        return writeImage(base64, FileUtilsWraps.openImageOutputStream(file, true), width, height);
     }
 
     /**
-     * Save Base64 encoded image to file quietly (suppresses exceptions).
+     * Write Base64 encoded image to file quietly (suppresses exceptions).
      *
      * @param base64 the Base64 encoded image data
      * @param file the target file
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      */
-    public static boolean saveImageQuietly(@Nullable String base64, @Nullable File file) {
-        return saveImageQuietly(base64, file, false, null, null);
+    public static boolean writeImageQuietly(@Nullable String base64, @Nullable File file) {
+        return writeImageQuietly(base64, file, false, null, null);
     }
 
     /**
-     * Save Base64 encoded image to file quietly (suppresses exceptions).
-     *
-     * @param base64 the Base64 encoded image data
-     * @param file the target file
-     * @param append whether to append to existing file
-     *
-     * @return true if image was saved successfully, false otherwise
-     */
-    public static boolean saveImageQuietly(@Nullable String base64, @Nullable File file, boolean append) {
-        return saveImageQuietly(base64, file, append, null, null);
-    }
-
-    /**
-     * Save Base64 encoded image to file quietly with optional resizing (suppresses exceptions).
+     * Write Base64 encoded image to file quietly (suppresses exceptions).
      *
      * @param base64 the Base64 encoded image data
      * @param file the target file
      * @param append whether to append to existing file
-     * @param width the target width, or null to keep original size
-     * @param height the target height, or null to keep original size
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      */
-    public static boolean saveImageQuietly(@Nullable String base64, @Nullable File file, boolean append, @Nullable Integer width, @Nullable Integer height) {
+    public static boolean writeImageQuietly(@Nullable String base64, @Nullable File file, boolean append) {
+        return writeImageQuietly(base64, file, append, null, null);
+    }
+
+    /**
+     * Write Base64 encoded image to file quietly with optional resizing (suppresses exceptions).
+     *
+     * @param base64 the Base64 encoded image data
+     * @param file the target file
+     * @param append whether to append to existing file
+     * @param width the target width, or null/non-positive to keep the original size
+     * @param height the target height, or null/non-positive to keep the original size
+     *
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
+     */
+    public static boolean writeImageQuietly(@Nullable String base64, @Nullable File file, boolean append, @Nullable Integer width, @Nullable Integer height) {
         try {
-            return saveImage(base64, file, append, width, height);
+            return writeImage(base64, file, append, width, height);
         } catch (Exception ignored) {
         }
         return false;
     }
 
     /**
-     * Save Base64 encoded image to output stream without resizing.
+     * Write Base64 encoded image to output stream without resizing.
      *
      * @param base64 the Base64 encoded image data
      * @param stream the output stream to write the image
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      *
      * @throws IOException if an I/O error occurs
      */
-    public static boolean saveImage(@Nullable String base64, @Nullable ImageOutputStream stream) throws IOException {
-        return saveImage(base64, stream, null, null);
+    public static boolean writeImage(@Nullable String base64, @Nullable ImageOutputStream stream) throws IOException {
+        return writeImage(base64, stream, null, null);
     }
 
     /**
-     * Save Base64 encoded image to output stream quietly (suppresses exceptions).
+     * Write Base64 encoded image to output stream quietly (suppresses exceptions).
      *
      * @param base64 the Base64 encoded image data
      * @param stream the output stream to write the image
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      */
-    public static boolean saveImageQuietly(@Nullable String base64, @Nullable ImageOutputStream stream) {
-        return saveImageQuietly(base64, stream, null, null);
+    public static boolean writeImageQuietly(@Nullable String base64, @Nullable ImageOutputStream stream) {
+        return writeImageQuietly(base64, stream, null, null);
     }
 
     /**
-     * Save Base64 encoded image to output stream quietly with optional resizing (suppresses exceptions).
+     * Write Base64 encoded image to output stream quietly with optional resizing (suppresses exceptions).
      *
      * @param base64 the Base64 encoded image data
      * @param stream the output stream to write the image
-     * @param width the target width, or null to keep original size
-     * @param height the target height, or null to keep original size
+     * @param width the target width, or null/non-positive to keep the original size
+     * @param height the target height, or null/non-positive to keep the original size
      *
-     * @return true if image was saved successfully, false otherwise
+     * @return {@code true} when the image was written successfully; {@code false} otherwise
      */
-    public static boolean saveImageQuietly(@Nullable String base64, @Nullable ImageOutputStream stream, @Nullable Integer width, @Nullable Integer height) {
+    public static boolean writeImageQuietly(@Nullable String base64, @Nullable ImageOutputStream stream, @Nullable Integer width, @Nullable Integer height) {
         try {
-            return saveImage(base64, stream, width, height);
+            return writeImage(base64, stream, width, height);
         } catch (Exception ignored) {
         }
         return false;
