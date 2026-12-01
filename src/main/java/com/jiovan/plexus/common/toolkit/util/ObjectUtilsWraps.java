@@ -221,11 +221,15 @@ public abstract class ObjectUtilsWraps {
 
     /**
      * Returns a cast instance of the expected class, or null if type mismatch
+     * <p>
+     * This is a strict type check, see {@link #castAs(Object, Class, Object)} for the full contract
      *
      * @param source The object to cast
      * @param expectType The expected type to cast to
      *
      * @return a cast instance of the expected class, or null if type mismatch
+     *
+     * @see #castAs(Object, Class, Object)
      */
     public static <T> T castAs(@Nullable Object source, @Nullable Class<T> expectType) {
         return castAs(source, expectType, null);
@@ -233,12 +237,27 @@ public abstract class ObjectUtilsWraps {
 
     /**
      * Returns a cast instance of the expected class, if the {@code source} object is instanceof the expected class
+     * <p>
+     * This is a <strong>strict</strong> type check only. The {@code source} object is either passed through as is or rejected,
+     * it is never converted, parsed, narrowed or copied, so a {@link String} holding {@code "42"} is not an {@link Integer}:
+     * <ul>
+     * <li>{@code castAs("42", Integer.class)} returns {@code null}
+     * <li>{@code castAs(Integer.valueOf(42), Number.class)} returns the very same instance, a supertype is accepted
+     * <li>{@code castAs(null, Integer.class)} and {@code castAs("42", null)} return the {@code defaultValue}
+     * </ul>
+     * Use {@link NumberUtilsWraps#toInteger(String)} and its siblings, or {@code MapPlainWraps.getXxxConverting},
+     * when a conversion from text or from another numeric type is wanted instead
      *
      * @param source The object that maybe instanceof the expected class
-     * @param expectType The parent/child class to check
-     * @param defaultValue The default value to return if expected value is null
+     * @param expectType The parent/child class to check, see {@link Class#isInstance(Object)}
+     * @param defaultValue The default value to return when the source is null, the expectType is null,
+     *                     or the source is not an instance of the expectType
      *
-     * @return a cast instance of the expected class, if the {@code source} object is instanceof the expected class
+     * @return a cast instance of the expected class, if the {@code source} object is instanceof the expected class,
+     * otherwise the {@code defaultValue}
+     *
+     * @see NumberUtilsWraps#toInteger(String)
+     * @see Class#isInstance(Object)
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <T> T castAs(@Nullable Object source, @Nullable Class<T> expectType, @Nullable T defaultValue) {

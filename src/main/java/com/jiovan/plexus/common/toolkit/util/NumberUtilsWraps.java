@@ -825,6 +825,9 @@ public abstract class NumberUtilsWraps {
     /**
      * Parses the text as the expected number type.
      *
+     * <p>Integral types are parsed as decimals, so a leading zero is never treated as octal
+     * and a leading {@code 0x} is never treated as hexadecimal.</p>
+     *
      * @param value The value
      * @param expectType The expected type
      * @param defaultValue The fallback value
@@ -836,25 +839,26 @@ public abstract class NumberUtilsWraps {
      * @throws java.lang.ClassCastException if the requested operation cannot be completed
      */
     public static <T extends Number & Comparable<? extends Number>> T parseAs(@Nullable String value, @Nullable Class<T> expectType, @Nullable T defaultValue) throws NumberFormatException, ClassCastException {
-        if (StringUtils.isBlank(value) || expectType == null) {
+        String alias = StringUtils.trimToNull(value);
+        if (alias == null || expectType == null) {
             return defaultValue;
         }
         if (expectType == BigDecimal.class) {
-            return expectType.cast(NumberUtils.createBigDecimal(value));
+            return expectType.cast(NumberUtils.createBigDecimal(alias));
         } else if (expectType == BigInteger.class) {
-            return expectType.cast(NumberUtils.createBigInteger(value));
+            return expectType.cast(NumberUtils.createBigInteger(alias));
         } else if (expectType == Byte.class) {
-            return expectType.cast(Byte.valueOf(value));
+            return expectType.cast(Byte.valueOf(alias));
         } else if (expectType == Double.class) {
-            return expectType.cast(Double.valueOf(value));
+            return expectType.cast(Double.valueOf(alias));
         } else if (expectType == Float.class) {
-            return expectType.cast(Float.valueOf(value));
+            return expectType.cast(Float.valueOf(alias));
         } else if (expectType == Integer.class) {
-            return expectType.cast(NumberUtils.createInteger(value));
+            return expectType.cast(Integer.valueOf(alias));
         } else if (expectType == Long.class) {
-            return expectType.cast(NumberUtils.createLong(value));
+            return expectType.cast(Long.valueOf(alias));
         } else if (expectType == Short.class) {
-            return expectType.cast(Short.valueOf(value));
+            return expectType.cast(Short.valueOf(alias));
         }
         throw new UnsupportedClassException("Unsupported expected type: " + expectType.getName());
     }

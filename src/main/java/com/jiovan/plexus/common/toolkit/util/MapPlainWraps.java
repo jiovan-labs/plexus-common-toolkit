@@ -722,6 +722,31 @@ public abstract class MapPlainWraps {
     }
 
     /**
+     * Returns the boolean from the source, converting the value when it is not a boolean.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Boolean getBooleanConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getBooleanConverting(map, key, null);
+    }
+
+    /**
+     * Returns the boolean from the source, converting the value when it is not a boolean.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Boolean getBooleanConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Boolean defaultValue) {
+        return ObjectUtils.getIfNull(BooleanUtils.toBooleanObject(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
+    }
+
+    /**
      * Returns the byte from the source.
      *
      * @param map The source map
@@ -744,6 +769,31 @@ public abstract class MapPlainWraps {
      */
     public static <K> Byte getByte(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Byte defaultValue) {
         return getObjectAs(map, key, Byte.class, defaultValue);
+    }
+
+    /**
+     * Returns the byte from the source, converting the value when it is not a byte.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Byte getByteConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getByteConverting(map, key, null);
+    }
+
+    /**
+     * Returns the byte from the source, converting the value when it is not a byte.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Byte getByteConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Byte defaultValue) {
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toByte(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
     /**
@@ -797,6 +847,31 @@ public abstract class MapPlainWraps {
     }
 
     /**
+     * Returns the double from the source, converting the value when it is not a double.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Double getDoubleConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getDoubleConverting(map, key, null);
+    }
+
+    /**
+     * Returns the double from the source, converting the value when it is not a double.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Double getDoubleConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Double defaultValue) {
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toDouble(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
+    }
+
+    /**
      * Returns the float from the source.
      *
      * @param map The source map
@@ -819,6 +894,31 @@ public abstract class MapPlainWraps {
      */
     public static <K> Float getFloat(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Float defaultValue) {
         return getObjectAs(map, key, Float.class, defaultValue);
+    }
+
+    /**
+     * Returns the float from the source, converting the value when it is not a float.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Float getFloatConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getFloatConverting(map, key, null);
+    }
+
+    /**
+     * Returns the float from the source, converting the value when it is not a float.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Float getFloatConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Float defaultValue) {
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toFloat(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
     /**
@@ -847,6 +947,31 @@ public abstract class MapPlainWraps {
     }
 
     /**
+     * Returns the integer from the source, converting the value when it is not an integer.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Integer getIntegerConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getIntegerConverting(map, key, null);
+    }
+
+    /**
+     * Returns the integer from the source, converting the value when it is not an integer.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Integer getIntegerConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Integer defaultValue) {
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toInteger(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
+    }
+
+    /**
      * Returns the long from the source.
      *
      * @param map The source map
@@ -869,6 +994,31 @@ public abstract class MapPlainWraps {
      */
     public static <K> Long getLong(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Long defaultValue) {
         return getObjectAs(map, key, Long.class, defaultValue);
+    }
+
+    /**
+     * Returns the long from the source, converting the value when it is not a long.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Long getLongConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getLongConverting(map, key, null);
+    }
+
+    /**
+     * Returns the long from the source, converting the value when it is not a long.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Long getLongConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Long defaultValue) {
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toLong(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
     /**
@@ -897,6 +1047,31 @@ public abstract class MapPlainWraps {
     }
 
     /**
+     * Returns the short from the source, converting the value when it is not a short.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Short getShortConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getShortConverting(map, key, null);
+    }
+
+    /**
+     * Returns the short from the source, converting the value when it is not a short.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> Short getShortConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Short defaultValue) {
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toShort(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
+    }
+
+    /**
      * Returns the big decimal from the source.
      *
      * @param map The source map
@@ -922,6 +1097,31 @@ public abstract class MapPlainWraps {
     }
 
     /**
+     * Returns the big decimal from the source, converting the value when it is not a big decimal.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> BigDecimal getBigDecimalConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getBigDecimalConverting(map, key, null);
+    }
+
+    /**
+     * Returns the big decimal from the source, converting the value when it is not a big decimal.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> BigDecimal getBigDecimalConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable BigDecimal defaultValue) {
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toBigDecimal(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
+    }
+
+    /**
      * Returns the big integer from the source.
      *
      * @param map The source map
@@ -944,6 +1144,31 @@ public abstract class MapPlainWraps {
      */
     public static <K> BigInteger getBigInteger(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable BigInteger defaultValue) {
         return getObjectAs(map, key, BigInteger.class, defaultValue);
+    }
+
+    /**
+     * Returns the big integer from the source, converting the value when it is not a big integer.
+     *
+     * @param map The source map
+     * @param key The key
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> BigInteger getBigIntegerConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getBigIntegerConverting(map, key, null);
+    }
+
+    /**
+     * Returns the big integer from the source, converting the value when it is not a big integer.
+     *
+     * @param map The source map
+     * @param key The key
+     * @param defaultValue The fallback value
+     *
+     * @return the result, or null when it is unavailable
+     */
+    public static <K> BigInteger getBigIntegerConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable BigInteger defaultValue) {
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toBigInteger(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
     /**
@@ -1104,131 +1329,6 @@ public abstract class MapPlainWraps {
         }
         T result = ObjectUtilsWraps.castAs(map.get(key), expectType);
         return (result == null) ? defaultValue : result;
-    }
-
-    /**
-     * Returns the object as boolean from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> Boolean getObjectAsBoolean(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getObjectAs(map, key, Boolean.class, null);
-    }
-
-    /**
-     * Returns the object as boolean from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     * @param defaultValue The fallback value
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> Boolean getObjectAsBoolean(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Boolean defaultValue) {
-        return getObjectAs(map, key, Boolean.class, defaultValue);
-    }
-
-    /**
-     * Returns the object as string from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> String getObjectAsString(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getObjectAs(map, key, String.class, null);
-    }
-
-    /**
-     * Returns the object as string from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     * @param defaultValue The fallback value
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> String getObjectAsString(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable String defaultValue) {
-        return getObjectAs(map, key, String.class, defaultValue);
-    }
-
-    /**
-     * Returns the object as integer from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> Integer getObjectAsInteger(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getObjectAs(map, key, Integer.class, null);
-    }
-
-    /**
-     * Returns the object as integer from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     * @param defaultValue The fallback value
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> Integer getObjectAsInteger(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Integer defaultValue) {
-        return getObjectAs(map, key, Integer.class, defaultValue);
-    }
-
-    /**
-     * Returns the object as long from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> Long getObjectAsLong(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getObjectAs(map, key, Long.class, null);
-    }
-
-    /**
-     * Returns the object as long from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     * @param defaultValue The fallback value
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> Long getObjectAsLong(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Long defaultValue) {
-        return getObjectAs(map, key, Long.class, defaultValue);
-    }
-
-    /**
-     * Returns the object as double from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> Double getObjectAsDouble(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getObjectAs(map, key, Double.class, null);
-    }
-
-    /**
-     * Returns the object as double from the source.
-     *
-     * @param map The source map
-     * @param key The key
-     * @param defaultValue The fallback value
-     *
-     * @return the result, or null when it is unavailable
-     */
-    public static <K> Double getObjectAsDouble(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Double defaultValue) {
-        return getObjectAs(map, key, Double.class, defaultValue);
     }
 
     /**
