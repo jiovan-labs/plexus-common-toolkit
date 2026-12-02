@@ -195,8 +195,8 @@ public class TextStampStruct implements Serializable {
      *
      * @return the ordered composite text, or null when no texts are present
      */
-    public String getCompositeTextOrdering() {
-        return getCompositeTextOrdering(null, SymbolVariantConst.ORDER_SQUARES_SPACE);
+    public String getCompositeTextOrdered() {
+        return getCompositeTextOrdered(null, SymbolVariantConst.ORDER_SQUARES_SPACE);
     }
 
     /**
@@ -206,8 +206,8 @@ public class TextStampStruct implements Serializable {
      *
      * @return the ordered composite text, or null when no texts are present
      */
-    public String getCompositeTextOrdering(char delimiter) {
-        return getCompositeTextOrdering(delimiter, SymbolVariantConst.ORDER_SQUARES_SPACE);
+    public String getCompositeTextOrdered(char delimiter) {
+        return getCompositeTextOrdered(delimiter, SymbolVariantConst.ORDER_SQUARES_SPACE);
     }
 
     /**
@@ -218,8 +218,8 @@ public class TextStampStruct implements Serializable {
      *
      * @return the ordered composite text, or null when no texts are present
      */
-    public String getCompositeTextOrdering(char delimiter, @Nullable String order) {
-        return getCompositeTextOrdering(CharUtils.toString(delimiter), order);
+    public String getCompositeTextOrdered(char delimiter, @Nullable String order) {
+        return getCompositeTextOrdered(CharUtils.toString(delimiter), order);
     }
 
     /**
@@ -229,8 +229,8 @@ public class TextStampStruct implements Serializable {
      *
      * @return the ordered composite text, or null when no texts are present
      */
-    public String getCompositeTextOrdering(@Nullable String delimiter) {
-        return getCompositeTextOrdering(delimiter, SymbolVariantConst.ORDER_SQUARES_SPACE);
+    public String getCompositeTextOrdered(@Nullable String delimiter) {
+        return getCompositeTextOrdered(delimiter, SymbolVariantConst.ORDER_SQUARES_SPACE);
     }
 
     /**
@@ -241,12 +241,12 @@ public class TextStampStruct implements Serializable {
      *
      * @return the ordered composite text, or null when no texts are present
      */
-    public String getCompositeTextOrdering(@Nullable String delimiter, @Nullable String order) {
+    public String getCompositeTextOrdered(@Nullable String delimiter, @Nullable String order) {
         if (CollectionPlainWraps.isEmpty(texts)) {
             return null;
         }
         StringBuilder builder = new StringBuilder();
-        builder.append(CollectionPlainWraps.forEachIndexingTailing(texts, (index, text) -> {
+        builder.append(CollectionPlainWraps.forEachIndexedTailed(texts, (index, text) -> {
             if (StringUtils.isNotEmpty(order)) {
                 try {
                     builder.append(String.format(order, index + 1));

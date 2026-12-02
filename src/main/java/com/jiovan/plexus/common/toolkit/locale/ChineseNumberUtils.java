@@ -371,7 +371,7 @@ public abstract class ChineseNumberUtils {
         // Integer part
         StringBuilder integerBuilder = new StringBuilder();
         Map<Integer, Integer> remainderUnits = MapPlainWraps.newHashMapWithin(0, 2, 2, 0, 3, 1);
-        StringUtilsWraps.forEachCharsIndexing(integerText, (index, item) -> {
+        StringUtilsWraps.forEachCharsIndexed(integerText, (index, item) -> {
             int section = (StringUtils.length(integerText) - index) / 4, remainder = (StringUtils.length(integerText) - index) % 4;
             if (!(item == '0' && remainder == 1) && (numberType.isFinance() || !(item == '1' && remainder == 2))) {
                 integerBuilder.append(numberType.isSimplified() ? ChineseVariantConst.NUMBER_CAPITALS_CN[item - '0'] : ChineseVariantConst.NUMBER_CAPITALS_TW[item - '0']);

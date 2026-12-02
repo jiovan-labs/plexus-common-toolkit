@@ -532,8 +532,8 @@ public abstract class MapPlainWraps {
      * @param map The source map
      * @param action The action to perform
      */
-    public static <K, V> void forEachIndexing(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action) {
-        forEachIndexing(map, action, null);
+    public static <K, V> void forEachIndexed(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action) {
+        forEachIndexed(map, action, null);
     }
 
     /**
@@ -543,7 +543,7 @@ public abstract class MapPlainWraps {
      * @param action The action to perform
      * @param filter The predicate used to filter entries
      */
-    public static <K, V> void forEachIndexing(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action, @Nullable TriPredicate<Integer, ? super K, ? super V> filter) {
+    public static <K, V> void forEachIndexed(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action, @Nullable TriPredicate<Integer, ? super K, ? super V> filter) {
         if (isEmpty(map) || action == null) {
             return;
         }
@@ -562,8 +562,8 @@ public abstract class MapPlainWraps {
      * @param map The source map
      * @param action The action to perform
      */
-    public static <K, V> void forEachIndexingBreakable(@Nullable Map<K, V> map, @Nullable TriFunction<Integer, ? super K, ? super V, Boolean> action) {
-        forEachIndexingBreakable(map, action, null);
+    public static <K, V> void forEachIndexedBreakable(@Nullable Map<K, V> map, @Nullable TriFunction<Integer, ? super K, ? super V, Boolean> action) {
+        forEachIndexedBreakable(map, action, null);
     }
 
     /**
@@ -573,7 +573,7 @@ public abstract class MapPlainWraps {
      * @param action The action to perform
      * @param filter The predicate used to filter entries
      */
-    public static <K, V> void forEachIndexingBreakable(@Nullable Map<K, V> map, @Nullable TriFunction<Integer, ? super K, ? super V, Boolean> action, @Nullable TriPredicate<Integer, ? super K, ? super V> filter) {
+    public static <K, V> void forEachIndexedBreakable(@Nullable Map<K, V> map, @Nullable TriFunction<Integer, ? super K, ? super V, Boolean> action, @Nullable TriPredicate<Integer, ? super K, ? super V> filter) {
         if (isEmpty(map) || action == null) {
             return;
         }
@@ -595,7 +595,7 @@ public abstract class MapPlainWraps {
      * @return the last entry, or null when unavailable
      */
     @Nullable
-    public static <K, V> Map.Entry<K, V> forEachIndexingTailing(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action) {
+    public static <K, V> Map.Entry<K, V> forEachIndexedTailed(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action) {
         if (isEmpty(map) || action == null) {
             return null;
         }
@@ -620,7 +620,7 @@ public abstract class MapPlainWraps {
      * @return the last entry, or null when unavailable
      */
     @Nullable
-    public static <K, V> Map.Entry<K, V> forEachTailing(@Nullable Map<K, V> map, @Nullable BiConsumer<? super K, ? super V> action) {
+    public static <K, V> Map.Entry<K, V> forEachTailed(@Nullable Map<K, V> map, @Nullable BiConsumer<? super K, ? super V> action) {
         if (isEmpty(map) || action == null) {
             return null;
         }
@@ -729,8 +729,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Boolean getBooleanConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getBooleanConverting(map, key, null);
+    public static <K> Boolean getBooleanConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getBooleanConverted(map, key, null);
     }
 
     /**
@@ -742,7 +742,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Boolean getBooleanConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Boolean defaultValue) {
+    public static <K> Boolean getBooleanConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Boolean defaultValue) {
         return ObjectUtils.getIfNull(BooleanUtils.toBooleanObject(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -779,8 +779,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Byte getByteConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getByteConverting(map, key, null);
+    public static <K> Byte getByteConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getByteConverted(map, key, null);
     }
 
     /**
@@ -792,7 +792,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Byte getByteConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Byte defaultValue) {
+    public static <K> Byte getByteConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Byte defaultValue) {
         return ObjectUtils.getIfNull(NumberUtilsWraps.toByte(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -854,8 +854,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Double getDoubleConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getDoubleConverting(map, key, null);
+    public static <K> Double getDoubleConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getDoubleConverted(map, key, null);
     }
 
     /**
@@ -867,7 +867,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Double getDoubleConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Double defaultValue) {
+    public static <K> Double getDoubleConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Double defaultValue) {
         return ObjectUtils.getIfNull(NumberUtilsWraps.toDouble(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -904,8 +904,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Float getFloatConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getFloatConverting(map, key, null);
+    public static <K> Float getFloatConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getFloatConverted(map, key, null);
     }
 
     /**
@@ -917,7 +917,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Float getFloatConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Float defaultValue) {
+    public static <K> Float getFloatConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Float defaultValue) {
         return ObjectUtils.getIfNull(NumberUtilsWraps.toFloat(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -954,8 +954,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Integer getIntegerConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getIntegerConverting(map, key, null);
+    public static <K> Integer getIntegerConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getIntegerConverted(map, key, null);
     }
 
     /**
@@ -967,7 +967,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Integer getIntegerConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Integer defaultValue) {
+    public static <K> Integer getIntegerConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Integer defaultValue) {
         return ObjectUtils.getIfNull(NumberUtilsWraps.toInteger(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -1004,8 +1004,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Long getLongConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getLongConverting(map, key, null);
+    public static <K> Long getLongConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getLongConverted(map, key, null);
     }
 
     /**
@@ -1017,7 +1017,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Long getLongConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Long defaultValue) {
+    public static <K> Long getLongConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Long defaultValue) {
         return ObjectUtils.getIfNull(NumberUtilsWraps.toLong(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -1054,8 +1054,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Short getShortConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getShortConverting(map, key, null);
+    public static <K> Short getShortConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getShortConverted(map, key, null);
     }
 
     /**
@@ -1067,7 +1067,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> Short getShortConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Short defaultValue) {
+    public static <K> Short getShortConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable Short defaultValue) {
         return ObjectUtils.getIfNull(NumberUtilsWraps.toShort(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -1104,8 +1104,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> BigDecimal getBigDecimalConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getBigDecimalConverting(map, key, null);
+    public static <K> BigDecimal getBigDecimalConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getBigDecimalConverted(map, key, null);
     }
 
     /**
@@ -1117,7 +1117,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> BigDecimal getBigDecimalConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable BigDecimal defaultValue) {
+    public static <K> BigDecimal getBigDecimalConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable BigDecimal defaultValue) {
         return ObjectUtils.getIfNull(NumberUtilsWraps.toBigDecimal(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -1154,8 +1154,8 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> BigInteger getBigIntegerConverting(@Nullable Map<? super K, ?> map, @Nullable K key) {
-        return getBigIntegerConverting(map, key, null);
+    public static <K> BigInteger getBigIntegerConverted(@Nullable Map<? super K, ?> map, @Nullable K key) {
+        return getBigIntegerConverted(map, key, null);
     }
 
     /**
@@ -1167,7 +1167,7 @@ public abstract class MapPlainWraps {
      *
      * @return the result, or null when it is unavailable
      */
-    public static <K> BigInteger getBigIntegerConverting(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable BigInteger defaultValue) {
+    public static <K> BigInteger getBigIntegerConverted(@Nullable Map<? super K, ?> map, @Nullable K key, @Nullable BigInteger defaultValue) {
         return ObjectUtils.getIfNull(NumberUtilsWraps.toBigInteger(ObjectUtilsWraps.toString(getObject(map, key))), defaultValue);
     }
 
@@ -2042,7 +2042,7 @@ public abstract class MapPlainWraps {
      * @see "com.google.common.collect.Maps#newHashMapWithExpectedSize"
      */
     @Nonnull
-    public static <K, V> HashMap<K, V> newHashMapSizing(int size) {
+    public static <K, V> HashMap<K, V> newHashMapSized(int size) {
         return (size < 0) ? new HashMap<>() : new HashMap<>((int) ((float) size / DEFAULT_LOAD_FACTOR), DEFAULT_LOAD_FACTOR);
     }
 
@@ -2188,7 +2188,7 @@ public abstract class MapPlainWraps {
      * @return the new instance
      */
     @Nonnull
-    public static <K, V> ConcurrentHashMap<K, V> newConcurrentHashMapSizing(int size) {
+    public static <K, V> ConcurrentHashMap<K, V> newConcurrentHashMapSized(int size) {
         return (size < 0) ? new ConcurrentHashMap<>() : new ConcurrentHashMap<>((int) ((float) size / DEFAULT_LOAD_FACTOR), DEFAULT_LOAD_FACTOR);
     }
 
@@ -2346,7 +2346,7 @@ public abstract class MapPlainWraps {
      * @see "com.google.common.collect.Maps#newLinkedHashMapWithExpectedSize"
      */
     @Nonnull
-    public static <K, V> LinkedHashMap<K, V> newLinkedHashMapSizing(int size) {
+    public static <K, V> LinkedHashMap<K, V> newLinkedHashMapSized(int size) {
         return (size < 0) ? new LinkedHashMap<>() : new LinkedHashMap<>((int) ((float) size / DEFAULT_LOAD_FACTOR), DEFAULT_LOAD_FACTOR);
     }
 
@@ -2633,7 +2633,7 @@ public abstract class MapPlainWraps {
      * @return the new instance
      */
     @Nonnull
-    public static <K, V> Hashtable<K, V> newHashtableSizing(int size) {
+    public static <K, V> Hashtable<K, V> newHashtableSized(int size) {
         return (size < 0) ? new Hashtable<>() : new Hashtable<>((int) ((float) size / DEFAULT_LOAD_FACTOR), DEFAULT_LOAD_FACTOR);
     }
 
@@ -3310,7 +3310,7 @@ public abstract class MapPlainWraps {
         if (isEmpty(map) || action == null) {
             return;
         }
-        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailing(new ArrayList<>(map.entrySet()));
+        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailed(new ArrayList<>(map.entrySet()));
         Validate.notNull(iterator, AssertMessageConst.NOT_NULL);
         while (iterator.hasPrevious()) {
             Map.Entry<K, V> entry = iterator.previous();
@@ -3341,7 +3341,7 @@ public abstract class MapPlainWraps {
         if (isEmpty(map) || action == null) {
             return;
         }
-        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailing(new ArrayList<>(map.entrySet()));
+        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailed(new ArrayList<>(map.entrySet()));
         Validate.notNull(iterator, AssertMessageConst.NOT_NULL);
         while (iterator.hasPrevious()) {
             Map.Entry<K, V> entry = iterator.previous();
@@ -3360,11 +3360,11 @@ public abstract class MapPlainWraps {
      * @return the first entry, or null when unavailable
      */
     @Nullable
-    public static <K, V> Map.Entry<K, V> reverseForEachHeading(@Nullable Map<K, V> map, @Nullable BiConsumer<? super K, ? super V> action) {
+    public static <K, V> Map.Entry<K, V> reverseForEachHeaded(@Nullable Map<K, V> map, @Nullable BiConsumer<? super K, ? super V> action) {
         if (isEmpty(map) || action == null) {
             return null;
         }
-        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailing(new ArrayList<>(map.entrySet()));
+        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailed(new ArrayList<>(map.entrySet()));
         Validate.notNull(iterator, AssertMessageConst.NOT_NULL);
         int index = map.size() - 1;
         while (iterator.hasPrevious()) {
@@ -3385,8 +3385,8 @@ public abstract class MapPlainWraps {
      * @param map The source map
      * @param action The action to perform
      */
-    public static <K, V> void reverseForEachIndexing(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action) {
-        reverseForEachIndexing(map, action, null);
+    public static <K, V> void reverseForEachIndexed(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action) {
+        reverseForEachIndexed(map, action, null);
     }
 
     /**
@@ -3396,11 +3396,11 @@ public abstract class MapPlainWraps {
      * @param action The action to perform
      * @param filter The predicate used to filter entries
      */
-    public static <K, V> void reverseForEachIndexing(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action, @Nullable TriPredicate<Integer, ? super K, ? super V> filter) {
+    public static <K, V> void reverseForEachIndexed(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action, @Nullable TriPredicate<Integer, ? super K, ? super V> filter) {
         if (isEmpty(map) || action == null) {
             return;
         }
-        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailing(new ArrayList<>(map.entrySet()));
+        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailed(new ArrayList<>(map.entrySet()));
         Validate.notNull(iterator, AssertMessageConst.NOT_NULL);
         int index = map.size() - 1;
         while (iterator.hasPrevious()) {
@@ -3418,8 +3418,8 @@ public abstract class MapPlainWraps {
      * @param map The source map
      * @param action The action to perform
      */
-    public static <K, V> void reverseForEachIndexingBreakable(@Nullable Map<K, V> map, @Nullable TriFunction<Integer, ? super K, ? super V, Boolean> action) {
-        reverseForEachIndexingBreakable(map, action, null);
+    public static <K, V> void reverseForEachIndexedBreakable(@Nullable Map<K, V> map, @Nullable TriFunction<Integer, ? super K, ? super V, Boolean> action) {
+        reverseForEachIndexedBreakable(map, action, null);
     }
 
     /**
@@ -3429,11 +3429,11 @@ public abstract class MapPlainWraps {
      * @param action The action to perform
      * @param filter The predicate used to filter entries
      */
-    public static <K, V> void reverseForEachIndexingBreakable(@Nullable Map<K, V> map, @Nullable TriFunction<Integer, ? super K, ? super V, Boolean> action, @Nullable TriPredicate<Integer, ? super K, ? super V> filter) {
+    public static <K, V> void reverseForEachIndexedBreakable(@Nullable Map<K, V> map, @Nullable TriFunction<Integer, ? super K, ? super V, Boolean> action, @Nullable TriPredicate<Integer, ? super K, ? super V> filter) {
         if (isEmpty(map) || action == null) {
             return;
         }
-        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailing(new ArrayList<>(map.entrySet()));
+        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailed(new ArrayList<>(map.entrySet()));
         Validate.notNull(iterator, AssertMessageConst.NOT_NULL);
         int index = map.size() - 1;
         while (iterator.hasPrevious()) {
@@ -3454,11 +3454,11 @@ public abstract class MapPlainWraps {
      * @return the first entry, or null when unavailable
      */
     @Nullable
-    public static <K, V> Map.Entry<K, V> reverseForEachIndexingHeading(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action) {
+    public static <K, V> Map.Entry<K, V> reverseForEachIndexedHeaded(@Nullable Map<K, V> map, @Nullable TriConsumer<Integer, ? super K, ? super V> action) {
         if (isEmpty(map) || action == null) {
             return null;
         }
-        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailing(new ArrayList<>(map.entrySet()));
+        ListIterator<Map.Entry<K, V>> iterator = ListPlainWraps.listIteratorTailed(new ArrayList<>(map.entrySet()));
         Validate.notNull(iterator, AssertMessageConst.NOT_NULL);
         int index = map.size() - 1;
         while (iterator.hasPrevious()) {

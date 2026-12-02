@@ -39,10 +39,10 @@ import lombok.extern.slf4j.Slf4j;
 @SuppressWarnings("LoggingSimilarMessage")
 class MapPlainWrapsTest {
     @Test
-    void forEachIndexingTailing() {
+    void forEachIndexedTailed() {
         String methodName = StackTraceWraps.getExecutingMethodName();
         Map<String, Integer> map = MapPlainWraps.newLinkedHashMapWithin("first", 1, "second", 2, "third", 3);
-        Map.Entry<String, Integer> tail = MapPlainWraps.forEachIndexingTailing(map, (index, key, value) -> log.info("{}: index = {}, key = {}, value= {}", methodName, index, key, value));
+        Map.Entry<String, Integer> tail = MapPlainWraps.forEachIndexedTailed(map, (index, key, value) -> log.info("{}: index = {}, key = {}, value= {}", methodName, index, key, value));
         Assertions.assertTrue(tail != null && tail.getValue() == 3);
     }
 
@@ -57,10 +57,10 @@ class MapPlainWrapsTest {
     }
 
     @Test
-    void reverseForEachIndexingHeading() {
+    void reverseForEachIndexedHeaded() {
         String methodName = StackTraceWraps.getExecutingMethodName();
         Map<String, Integer> map = MapPlainWraps.newLinkedHashMapWithin("first", 1, "second", 2, "third", 3);
-        Map.Entry<String, Integer> head = MapPlainWraps.reverseForEachIndexingHeading(map, (index, key, value) -> log.info("{}: index = {}, key = {}, value= {}", methodName, index, key, value));
+        Map.Entry<String, Integer> head = MapPlainWraps.reverseForEachIndexedHeaded(map, (index, key, value) -> log.info("{}: index = {}, key = {}, value= {}", methodName, index, key, value));
         Assertions.assertTrue(head != null && head.getValue() == 1);
     }
 
@@ -141,7 +141,7 @@ class MapPlainWrapsTest {
     }
 
     @Test
-    void getScalarConverting() {
+    void getScalarConverted() {
         String methodName = StackTraceWraps.getExecutingMethodName();
         Map<String, Object> map = new HashMap<>();
         map.put("booleanText", "true");
@@ -164,20 +164,20 @@ class MapPlainWrapsTest {
         Assertions.assertNull(MapPlainWraps.getInteger(map, "integerText"));
         Assertions.assertNull(MapPlainWraps.getLong(map, "longText"));
         Assertions.assertNull(MapPlainWraps.getBigDecimal(map, "decimalText"));
-        Assertions.assertEquals(Boolean.TRUE, MapPlainWraps.getBooleanConverting(map, "booleanText"));
-        Assertions.assertEquals(Boolean.TRUE, MapPlainWraps.getBooleanConverting(map, "booleanYes"));
-        Assertions.assertEquals(Boolean.TRUE, MapPlainWraps.getBooleanConverting(map, "booleanOn"));
-        Assertions.assertEquals(Boolean.TRUE, MapPlainWraps.getBooleanConverting(map, "booleanNumber"));
-        Assertions.assertEquals(Boolean.FALSE, MapPlainWraps.getBooleanConverting(map, "booleanOff"));
-        Assertions.assertEquals(Boolean.FALSE, MapPlainWraps.getBooleanConverting(map, "booleanZero"));
-        Assertions.assertEquals(Byte.valueOf((byte) 100), MapPlainWraps.getByteConverting(map, "byteText"));
-        Assertions.assertEquals(Short.valueOf((short) 1000), MapPlainWraps.getShortConverting(map, "shortText"));
-        Assertions.assertEquals(Integer.valueOf(42), MapPlainWraps.getIntegerConverting(map, "integerText"));
-        Assertions.assertEquals(Long.valueOf(9000000000000L), MapPlainWraps.getLongConverting(map, "longText"));
-        Assertions.assertEquals(Float.valueOf(150.0F), MapPlainWraps.getFloatConverting(map, "floatText"));
-        Assertions.assertEquals(Double.valueOf(3.14D), MapPlainWraps.getDoubleConverting(map, "doubleText"));
-        Assertions.assertEquals(new BigDecimal("10.05"), MapPlainWraps.getBigDecimalConverting(map, "decimalText"));
-        Assertions.assertEquals(new BigInteger("900000000000000000000"), MapPlainWraps.getBigIntegerConverting(map, "bigIntegerText"));
+        Assertions.assertEquals(Boolean.TRUE, MapPlainWraps.getBooleanConverted(map, "booleanText"));
+        Assertions.assertEquals(Boolean.TRUE, MapPlainWraps.getBooleanConverted(map, "booleanYes"));
+        Assertions.assertEquals(Boolean.TRUE, MapPlainWraps.getBooleanConverted(map, "booleanOn"));
+        Assertions.assertEquals(Boolean.TRUE, MapPlainWraps.getBooleanConverted(map, "booleanNumber"));
+        Assertions.assertEquals(Boolean.FALSE, MapPlainWraps.getBooleanConverted(map, "booleanOff"));
+        Assertions.assertEquals(Boolean.FALSE, MapPlainWraps.getBooleanConverted(map, "booleanZero"));
+        Assertions.assertEquals(Byte.valueOf((byte) 100), MapPlainWraps.getByteConverted(map, "byteText"));
+        Assertions.assertEquals(Short.valueOf((short) 1000), MapPlainWraps.getShortConverted(map, "shortText"));
+        Assertions.assertEquals(Integer.valueOf(42), MapPlainWraps.getIntegerConverted(map, "integerText"));
+        Assertions.assertEquals(Long.valueOf(9000000000000L), MapPlainWraps.getLongConverted(map, "longText"));
+        Assertions.assertEquals(Float.valueOf(150.0F), MapPlainWraps.getFloatConverted(map, "floatText"));
+        Assertions.assertEquals(Double.valueOf(3.14D), MapPlainWraps.getDoubleConverted(map, "doubleText"));
+        Assertions.assertEquals(new BigDecimal("10.05"), MapPlainWraps.getBigDecimalConverted(map, "decimalText"));
+        Assertions.assertEquals(new BigInteger("900000000000000000000"), MapPlainWraps.getBigIntegerConverted(map, "bigIntegerText"));
         log.info("{}: text sources converted for all nine scalar types", methodName);
 
         // 2. A boxed value of another numeric type is converted as well, which is the common JSON shape
@@ -185,20 +185,20 @@ class MapPlainWrapsTest {
         map.put("longValue", 42L);
         map.put("doubleValue", 0.1D);
         map.put("booleanValue", Boolean.FALSE);
-        Assertions.assertEquals(Byte.valueOf((byte) 42), MapPlainWraps.getByteConverting(map, "integerValue"));
-        Assertions.assertEquals(Short.valueOf((short) 42), MapPlainWraps.getShortConverting(map, "integerValue"));
-        Assertions.assertEquals(Integer.valueOf(42), MapPlainWraps.getIntegerConverting(map, "longValue"));
-        Assertions.assertEquals(Long.valueOf(42L), MapPlainWraps.getLongConverting(map, "integerValue"));
-        Assertions.assertEquals(Float.valueOf(42.0F), MapPlainWraps.getFloatConverting(map, "integerValue"));
-        Assertions.assertEquals(Double.valueOf(42.0D), MapPlainWraps.getDoubleConverting(map, "integerValue"));
-        Assertions.assertEquals(new BigDecimal("0.1"), MapPlainWraps.getBigDecimalConverting(map, "doubleValue"));
-        Assertions.assertEquals(new BigInteger("42"), MapPlainWraps.getBigIntegerConverting(map, "longValue"));
-        Assertions.assertEquals(Boolean.FALSE, MapPlainWraps.getBooleanConverting(map, "booleanValue"));
+        Assertions.assertEquals(Byte.valueOf((byte) 42), MapPlainWraps.getByteConverted(map, "integerValue"));
+        Assertions.assertEquals(Short.valueOf((short) 42), MapPlainWraps.getShortConverted(map, "integerValue"));
+        Assertions.assertEquals(Integer.valueOf(42), MapPlainWraps.getIntegerConverted(map, "longValue"));
+        Assertions.assertEquals(Long.valueOf(42L), MapPlainWraps.getLongConverted(map, "integerValue"));
+        Assertions.assertEquals(Float.valueOf(42.0F), MapPlainWraps.getFloatConverted(map, "integerValue"));
+        Assertions.assertEquals(Double.valueOf(42.0D), MapPlainWraps.getDoubleConverted(map, "integerValue"));
+        Assertions.assertEquals(new BigDecimal("0.1"), MapPlainWraps.getBigDecimalConverted(map, "doubleValue"));
+        Assertions.assertEquals(new BigInteger("42"), MapPlainWraps.getBigIntegerConverted(map, "longValue"));
+        Assertions.assertEquals(Boolean.FALSE, MapPlainWraps.getBooleanConverted(map, "booleanValue"));
         log.info("{}: boxed values of another type converted", methodName);
     }
 
     @Test
-    void getScalarConvertingBoundary() {
+    void getScalarConvertedBoundary() {
         String methodName = StackTraceWraps.getExecutingMethodName();
         Map<String, Object> map = new HashMap<>();
         map.put("decimal", "12.9");
@@ -211,45 +211,45 @@ class MapPlainWrapsTest {
         map.put("exponent", "1e3");
 
         // 1. A fraction part is never truncated, the fallback value is returned instead
-        Assertions.assertNull(MapPlainWraps.getIntegerConverting(map, "decimal"));
-        Assertions.assertNull(MapPlainWraps.getLongConverting(map, "decimal"));
-        Assertions.assertNull(MapPlainWraps.getBigIntegerConverting(map, "bigIntegerDecimal"));
-        Assertions.assertEquals(Integer.valueOf(-1), MapPlainWraps.getIntegerConverting(map, "decimal", -1));
+        Assertions.assertNull(MapPlainWraps.getIntegerConverted(map, "decimal"));
+        Assertions.assertNull(MapPlainWraps.getLongConverted(map, "decimal"));
+        Assertions.assertNull(MapPlainWraps.getBigIntegerConverted(map, "bigIntegerDecimal"));
+        Assertions.assertEquals(Integer.valueOf(-1), MapPlainWraps.getIntegerConverted(map, "decimal", -1));
         log.info("{}: fractions rejected instead of truncated", methodName);
 
         // 2. An out of range value is never wrapped around, it resolves to the fallback value
-        Assertions.assertNull(MapPlainWraps.getByteConverting(map, "byteOverflow"));
-        Assertions.assertNull(MapPlainWraps.getByteConverting(map, "shortOverflow"));
-        Assertions.assertNull(MapPlainWraps.getShortConverting(map, "shortOverflow"));
-        Assertions.assertNull(MapPlainWraps.getLongConverting(map, "longOverflow"));
+        Assertions.assertNull(MapPlainWraps.getByteConverted(map, "byteOverflow"));
+        Assertions.assertNull(MapPlainWraps.getByteConverted(map, "shortOverflow"));
+        Assertions.assertNull(MapPlainWraps.getShortConverted(map, "shortOverflow"));
+        Assertions.assertNull(MapPlainWraps.getLongConverted(map, "longOverflow"));
         log.info("{}: out of range values rejected", methodName);
 
         // 3. A leading zero stays decimal, never octal, and the surrounding blanks are ignored
-        Assertions.assertEquals(Integer.valueOf(10), MapPlainWraps.getIntegerConverting(map, "leadingZero"));
-        Assertions.assertEquals(Long.valueOf(10L), MapPlainWraps.getLongConverting(map, "leadingZero"));
-        Assertions.assertEquals(Integer.valueOf(42), MapPlainWraps.getIntegerConverting(map, "padded"));
+        Assertions.assertEquals(Integer.valueOf(10), MapPlainWraps.getIntegerConverted(map, "leadingZero"));
+        Assertions.assertEquals(Long.valueOf(10L), MapPlainWraps.getLongConverted(map, "leadingZero"));
+        Assertions.assertEquals(Integer.valueOf(42), MapPlainWraps.getIntegerConverted(map, "padded"));
         log.info("{}: decimal notation and trimming verified", methodName);
 
         // 4. Exponent notation only fits the floating point getters
-        Assertions.assertEquals(Double.valueOf(1000.0D), MapPlainWraps.getDoubleConverting(map, "exponent"));
-        Assertions.assertEquals(Float.valueOf(1000.0F), MapPlainWraps.getFloatConverting(map, "exponent"));
-        Assertions.assertNull(MapPlainWraps.getIntegerConverting(map, "exponent"));
-        Assertions.assertNull(MapPlainWraps.getLongConverting(map, "exponent"));
+        Assertions.assertEquals(Double.valueOf(1000.0D), MapPlainWraps.getDoubleConverted(map, "exponent"));
+        Assertions.assertEquals(Float.valueOf(1000.0F), MapPlainWraps.getFloatConverted(map, "exponent"));
+        Assertions.assertNull(MapPlainWraps.getIntegerConverted(map, "exponent"));
+        Assertions.assertNull(MapPlainWraps.getLongConverted(map, "exponent"));
         log.info("{}: exponent notation verified", methodName);
 
         // 5. The boolean getter only accepts the documented word list
         map.put("booleanMaybe", "maybe");
         map.put("booleanTwo", "2");
         map.put("booleanLowPrecision", "1.0");
-        Assertions.assertNull(MapPlainWraps.getBooleanConverting(map, "booleanMaybe"));
-        Assertions.assertNull(MapPlainWraps.getBooleanConverting(map, "booleanTwo"));
-        Assertions.assertNull(MapPlainWraps.getBooleanConverting(map, "booleanLowPrecision"));
-        Assertions.assertFalse(MapPlainWraps.getBooleanConverting(map, "booleanTwo", false));
+        Assertions.assertNull(MapPlainWraps.getBooleanConverted(map, "booleanMaybe"));
+        Assertions.assertNull(MapPlainWraps.getBooleanConverted(map, "booleanTwo"));
+        Assertions.assertNull(MapPlainWraps.getBooleanConverted(map, "booleanLowPrecision"));
+        Assertions.assertFalse(MapPlainWraps.getBooleanConverted(map, "booleanTwo", false));
         log.info("{}: boolean word list verified", methodName);
     }
 
     @Test
-    void getScalarConvertingFallback() {
+    void getScalarConvertedFallback() {
         String methodName = StackTraceWraps.getExecutingMethodName();
         Map<String, Object> map = new HashMap<>();
         map.put("text", "not a number");
@@ -257,36 +257,36 @@ class MapPlainWrapsTest {
         BigDecimal fallback = new BigDecimal("9.9");
 
         // 1. Without a fallback value an unconvertible source resolves to null
-        Assertions.assertNull(MapPlainWraps.getIntegerConverting(map, "text"));
-        Assertions.assertNull(MapPlainWraps.getBooleanConverting(map, "text"));
-        Assertions.assertNull(MapPlainWraps.getBigDecimalConverting(map, "text"));
+        Assertions.assertNull(MapPlainWraps.getIntegerConverted(map, "text"));
+        Assertions.assertNull(MapPlainWraps.getBooleanConverted(map, "text"));
+        Assertions.assertNull(MapPlainWraps.getBigDecimalConverted(map, "text"));
         log.info("{}: unconvertible text resolves to null", methodName);
 
         // 2. The fallback instance is returned as is, not rebuilt from the source
-        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverting(map, "text", fallback));
-        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverting(map, "nullValue", fallback));
-        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverting(map, "missing", fallback));
-        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverting(null, "any", fallback));
-        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverting(Collections.emptyMap(), "any", fallback));
-        Assertions.assertEquals(Integer.valueOf(-1), MapPlainWraps.getIntegerConverting(map, "text", -1));
+        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverted(map, "text", fallback));
+        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverted(map, "nullValue", fallback));
+        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverted(map, "missing", fallback));
+        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverted(null, "any", fallback));
+        Assertions.assertSame(fallback, MapPlainWraps.getBigDecimalConverted(Collections.emptyMap(), "any", fallback));
+        Assertions.assertEquals(Integer.valueOf(-1), MapPlainWraps.getIntegerConverted(map, "text", -1));
         log.info("{}: fallback identity verified", methodName);
 
         // 3. Every overload with a fallback value passes that value through on failure
-        Assertions.assertEquals(Byte.valueOf((byte) 9), MapPlainWraps.getByteConverting(map, "text", (byte) 9));
-        Assertions.assertEquals(Short.valueOf((short) 9), MapPlainWraps.getShortConverting(map, "text", (short) 9));
-        Assertions.assertEquals(Long.valueOf(9L), MapPlainWraps.getLongConverting(map, "text", 9L));
-        Assertions.assertEquals(Float.valueOf(9.5F), MapPlainWraps.getFloatConverting(map, "text", 9.5F));
-        Assertions.assertEquals(Double.valueOf(9.5D), MapPlainWraps.getDoubleConverting(map, "text", 9.5D));
-        Assertions.assertEquals(BigInteger.valueOf(9L), MapPlainWraps.getBigIntegerConverting(map, "text", BigInteger.valueOf(9L)));
+        Assertions.assertEquals(Byte.valueOf((byte) 9), MapPlainWraps.getByteConverted(map, "text", (byte) 9));
+        Assertions.assertEquals(Short.valueOf((short) 9), MapPlainWraps.getShortConverted(map, "text", (short) 9));
+        Assertions.assertEquals(Long.valueOf(9L), MapPlainWraps.getLongConverted(map, "text", 9L));
+        Assertions.assertEquals(Float.valueOf(9.5F), MapPlainWraps.getFloatConverted(map, "text", 9.5F));
+        Assertions.assertEquals(Double.valueOf(9.5D), MapPlainWraps.getDoubleConverted(map, "text", 9.5D));
+        Assertions.assertEquals(BigInteger.valueOf(9L), MapPlainWraps.getBigIntegerConverted(map, "text", BigInteger.valueOf(9L)));
         log.info("{}: fallback value honoured by every overload", methodName);
 
         // 4. Missing key, null value, empty map and null map are all treated as absent
-        Assertions.assertNull(MapPlainWraps.getIntegerConverting(map, "missing"));
-        Assertions.assertNull(MapPlainWraps.getIntegerConverting(map, "nullValue"));
-        Assertions.assertNull(MapPlainWraps.getIntegerConverting(null, "any"));
-        Assertions.assertNull(MapPlainWraps.getIntegerConverting(Collections.emptyMap(), "any"));
-        Assertions.assertNull(MapPlainWraps.getBooleanConverting(Collections.emptyMap(), "any"));
-        Assertions.assertNull(MapPlainWraps.getBigIntegerConverting(null, "any"));
+        Assertions.assertNull(MapPlainWraps.getIntegerConverted(map, "missing"));
+        Assertions.assertNull(MapPlainWraps.getIntegerConverted(map, "nullValue"));
+        Assertions.assertNull(MapPlainWraps.getIntegerConverted(null, "any"));
+        Assertions.assertNull(MapPlainWraps.getIntegerConverted(Collections.emptyMap(), "any"));
+        Assertions.assertNull(MapPlainWraps.getBooleanConverted(Collections.emptyMap(), "any"));
+        Assertions.assertNull(MapPlainWraps.getBigIntegerConverted(null, "any"));
         log.info("{}: absent sources resolve to null", methodName);
     }
 }

@@ -383,7 +383,7 @@ public abstract class ChineseYuanUtils {
         }
         // Decimal part
         StringBuilder decimalBuilder = new StringBuilder();
-        StringUtilsWraps.forEachCharsIndexing(decimalText, (index, item) -> {
+        StringUtilsWraps.forEachCharsIndexed(decimalText, (index, item) -> {
             decimalBuilder.append(numberType.isSimplified() ? ChineseVariantConst.NUMBER_CAPITALS_CN[item - '0'] : ChineseVariantConst.NUMBER_CAPITALS_TW[item - '0']);
             decimalBuilder.append(numberType.isSimplified() ? ChineseVariantConst.NEGATIVE_UNITS_CN[index] : ChineseVariantConst.NEGATIVE_UNITS_TW[index]);
         });

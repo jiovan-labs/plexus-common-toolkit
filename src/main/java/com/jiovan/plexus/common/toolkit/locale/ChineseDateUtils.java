@@ -192,7 +192,7 @@ public abstract class ChineseDateUtils {
         // Calculate month
         StringBuilder monthBuilder = new StringBuilder();
         String monthText = String.valueOf(monthOfYear);
-        StringUtilsWraps.forEachCharsIndexing(monthText, (index, item) -> {
+        StringUtilsWraps.forEachCharsIndexed(monthText, (index, item) -> {
             if (item > '0' && (numberType.isFinance() || (index == 0 && (monthOfYear < 9 || (monthOfYear > 9 && item > '1'))) || index == 1)) {
                 monthBuilder.append(numberType.isSimplified() ? ChineseVariantConst.NUMBER_CAPITALS_CN[item - '0'] : ChineseVariantConst.NUMBER_CAPITALS_TW[item - '0']);
             }
@@ -207,7 +207,7 @@ public abstract class ChineseDateUtils {
         // Calculate day
         StringBuilder dayBuilder = new StringBuilder();
         String dayText = String.valueOf(dayOfMonth);
-        StringUtilsWraps.forEachCharsIndexing(dayText, (index, item) -> {
+        StringUtilsWraps.forEachCharsIndexed(dayText, (index, item) -> {
             if (item > '0' && (numberType.isFinance() || (index == 0 && (dayOfMonth < 9 || (dayOfMonth > 9 && item > '1'))) || index == 1)) {
                 dayBuilder.append(numberType.isSimplified() ? ChineseVariantConst.NUMBER_CAPITALS_CN[item - '0'] : ChineseVariantConst.NUMBER_CAPITALS_TW[item - '0']);
             }

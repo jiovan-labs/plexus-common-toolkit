@@ -87,8 +87,8 @@ public abstract class EnumerationUtilsWraps {
      *
      * @return true when at least one element was removed
      */
-    public static <E> boolean removeIfIndexing(@Nullable Enumeration<E> enumeration, @Nullable BiPredicate<Integer, ? super E> filter) {
-        return ObjectUtils.allNotNull(enumeration, filter) && IteratorPlainWraps.removeIfIndexing(new EnumerationIterator<>(enumeration), filter);
+    public static <E> boolean removeIfIndexed(@Nullable Enumeration<E> enumeration, @Nullable BiPredicate<Integer, ? super E> filter) {
+        return ObjectUtils.allNotNull(enumeration, filter) && IteratorPlainWraps.removeIfIndexed(new EnumerationIterator<>(enumeration), filter);
     }
 
     /**

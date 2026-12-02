@@ -1354,8 +1354,8 @@ public abstract class CollectionPlainWraps {
      * @param collection The source collection
      * @param action The action to perform
      */
-    public static <E> void forEachIndexing(@Nullable Collection<E> collection, @Nullable BiConsumer<Integer, ? super E> action) {
-        forEachIndexing(collection, action, null);
+    public static <E> void forEachIndexed(@Nullable Collection<E> collection, @Nullable BiConsumer<Integer, ? super E> action) {
+        forEachIndexed(collection, action, null);
     }
 
     /**
@@ -1365,7 +1365,7 @@ public abstract class CollectionPlainWraps {
      * @param action The action to perform
      * @param filter The predicate used to select elements
      */
-    public static <E> void forEachIndexing(@Nullable Collection<E> collection, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void forEachIndexed(@Nullable Collection<E> collection, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (isEmpty(collection) || action == null) {
             return;
         }
@@ -1384,8 +1384,8 @@ public abstract class CollectionPlainWraps {
      * @param collection The source collection
      * @param action The action to perform
      */
-    public static <E> void forEachIndexingBreakable(@Nullable Collection<E> collection, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
-        forEachIndexingBreakable(collection, action, null);
+    public static <E> void forEachIndexedBreakable(@Nullable Collection<E> collection, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
+        forEachIndexedBreakable(collection, action, null);
     }
 
     /**
@@ -1395,7 +1395,7 @@ public abstract class CollectionPlainWraps {
      * @param action The action to perform
      * @param filter The predicate used to select elements
      */
-    public static <E> void forEachIndexingBreakable(@Nullable Collection<E> collection, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void forEachIndexedBreakable(@Nullable Collection<E> collection, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (isEmpty(collection) || action == null) {
             return;
         }
@@ -1419,7 +1419,7 @@ public abstract class CollectionPlainWraps {
      * @return the last element, or null when unavailable
      */
     @Nullable
-    public static <E> E forEachIndexingTailing(@Nullable Collection<E> collection, @Nullable BiConsumer<Integer, ? super E> action) {
+    public static <E> E forEachIndexedTailed(@Nullable Collection<E> collection, @Nullable BiConsumer<Integer, ? super E> action) {
         if (isEmpty(collection) || action == null) {
             return null;
         }
@@ -1446,7 +1446,7 @@ public abstract class CollectionPlainWraps {
      * @return the last element, or null when unavailable
      */
     @Nullable
-    public static <E> E forEachTailing(@Nullable Collection<E> collection, @Nullable Consumer<? super E> action) {
+    public static <E> E forEachTailed(@Nullable Collection<E> collection, @Nullable Consumer<? super E> action) {
         if (isEmpty(collection) || action == null) {
             return null;
         }
@@ -1799,7 +1799,7 @@ public abstract class CollectionPlainWraps {
      * @return a new ArrayList
      */
     @Nonnull
-    public static <E> ArrayList<E> newArrayListSizing(int size) {
+    public static <E> ArrayList<E> newArrayListSized(int size) {
         return (size < 0) ? new ArrayList<>() : new ArrayList<>((int) ((float) size / DEFAULT_LOAD_FACTOR));
     }
 
@@ -2041,7 +2041,7 @@ public abstract class CollectionPlainWraps {
      * @return a new HashSet
      */
     @Nonnull
-    public static <E> HashSet<E> newHashSetSizing(int size) {
+    public static <E> HashSet<E> newHashSetSized(int size) {
         return (size < 0) ? new HashSet<>() : new HashSet<>((int) ((float) size / DEFAULT_LOAD_FACTOR), DEFAULT_LOAD_FACTOR);
     }
 
@@ -2168,7 +2168,7 @@ public abstract class CollectionPlainWraps {
      * @return a new LinkedHashSet
      */
     @Nonnull
-    public static <E> LinkedHashSet<E> newLinkedHashSetSizing(int size) {
+    public static <E> LinkedHashSet<E> newLinkedHashSetSized(int size) {
         return (size < 0) ? new LinkedHashSet<>() : new LinkedHashSet<>((int) ((float) size / DEFAULT_LOAD_FACTOR), DEFAULT_LOAD_FACTOR);
     }
 

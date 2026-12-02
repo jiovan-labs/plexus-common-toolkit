@@ -245,7 +245,7 @@ public abstract class ObjectUtilsWraps {
      * <li>{@code castAs(Integer.valueOf(42), Number.class)} returns the very same instance, a supertype is accepted
      * <li>{@code castAs(null, Integer.class)} and {@code castAs("42", null)} return the {@code defaultValue}
      * </ul>
-     * Use {@link NumberUtilsWraps#toInteger(String)} and its siblings, or {@code MapPlainWraps.getXxxConverting},
+     * Use {@link NumberUtilsWraps#toInteger(String)} and its siblings, or {@code MapPlainWraps.getXxxConverted},
      * when a conversion from text or from another numeric type is wanted instead
      *
      * @param source The object that maybe instanceof the expected class
@@ -379,7 +379,7 @@ public abstract class ObjectUtilsWraps {
         }
         int length = ArrayUtilsWraps.getLength(source);
         E[] result = (E[]) Array.newInstance(componentType, length);
-        ArrayUtilsWraps.forEachObjectIndexing(source, (index, item) -> result[index] = castAs(item, componentType));
+        ArrayUtilsWraps.forEachObjectIndexed(source, (index, item) -> result[index] = castAs(item, componentType));
         return ArrayUtils.isEmpty(result) ? defaultValue : result;
     }
 

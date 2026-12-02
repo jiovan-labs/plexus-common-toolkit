@@ -454,7 +454,7 @@ public abstract class ListPlainWraps {
      *
      * @return a list iterator positioned at the end, or {@code null} if the list is null
      */
-    public static <E> ListIterator<E> listIteratorTailing(@Nullable List<E> list) {
+    public static <E> ListIterator<E> listIteratorTailed(@Nullable List<E> list) {
         return listIterator(list, CollectionPlainWraps.size(list));    // Attention: NOT size - 1
     }
 
@@ -584,7 +584,7 @@ public abstract class ListPlainWraps {
      * @return the first element of the list, or {@code null} if the list is empty
      */
     @Nullable
-    public static <E, T extends List<E>> E reverseForEachHeading(@Nullable T list, @Nullable Consumer<? super E> action) {
+    public static <E, T extends List<E>> E reverseForEachHeaded(@Nullable T list, @Nullable Consumer<? super E> action) {
         if (CollectionPlainWraps.isEmpty(list) || action == null) {
             return null;
         }
@@ -601,8 +601,8 @@ public abstract class ListPlainWraps {
      * @param list the list to iterate over
      * @param action the action to perform on each element with its index
      */
-    public static <E, T extends List<E>> void reverseForEachIndexing(@Nullable T list, @Nullable BiConsumer<Integer, ? super E> action) {
-        reverseForEachIndexing(list, action, null);
+    public static <E, T extends List<E>> void reverseForEachIndexed(@Nullable T list, @Nullable BiConsumer<Integer, ? super E> action) {
+        reverseForEachIndexed(list, action, null);
     }
 
     /**
@@ -612,7 +612,7 @@ public abstract class ListPlainWraps {
      * @param action the action to perform on each element with its index
      * @param filter the predicate to test each element before performing the action; can be null to process all elements
      */
-    public static <E, T extends List<E>> void reverseForEachIndexing(@Nullable T list, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E, T extends List<E>> void reverseForEachIndexed(@Nullable T list, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (CollectionPlainWraps.isEmpty(list) || action == null) {
             return;
         }
@@ -631,8 +631,8 @@ public abstract class ListPlainWraps {
      * @param list the list to iterate over
      * @param action the action to perform on each element with its index; returns {@code true} to continue, {@code false} to break
      */
-    public static <E, T extends List<E>> void reverseForEachIndexingBreakable(@Nullable T list, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
-        reverseForEachIndexingBreakable(list, action, null);
+    public static <E, T extends List<E>> void reverseForEachIndexedBreakable(@Nullable T list, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
+        reverseForEachIndexedBreakable(list, action, null);
     }
 
     /**
@@ -642,7 +642,7 @@ public abstract class ListPlainWraps {
      * @param action the action to perform on each element with its index; returns {@code true} to continue, {@code false} to break
      * @param filter the predicate to test each element before performing the action; can be null to process all elements
      */
-    public static <E, T extends List<E>> void reverseForEachIndexingBreakable(@Nullable T list, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E, T extends List<E>> void reverseForEachIndexedBreakable(@Nullable T list, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (CollectionPlainWraps.isEmpty(list) || action == null) {
             return;
         }
@@ -664,7 +664,7 @@ public abstract class ListPlainWraps {
      * @return the first element of the list, or {@code null} if the list is empty
      */
     @Nullable
-    public static <E, T extends List<E>> E reverseForEachIndexingHeading(@Nullable T list, @Nullable BiConsumer<Integer, ? super E> action) {
+    public static <E, T extends List<E>> E reverseForEachIndexedHeaded(@Nullable T list, @Nullable BiConsumer<Integer, ? super E> action) {
         if (CollectionPlainWraps.isEmpty(list) || action == null) {
             return null;
         }

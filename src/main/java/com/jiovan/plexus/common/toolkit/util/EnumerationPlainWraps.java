@@ -152,7 +152,7 @@ public abstract class EnumerationPlainWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> E forEachTailing(@Nullable Enumeration<E> enumeration, @Nullable Consumer<? super E> action) {
+    public static <E> E forEachTailed(@Nullable Enumeration<E> enumeration, @Nullable Consumer<? super E> action) {
         if (ObjectUtils.anyNull(enumeration, action)) {
             return null;
         }
@@ -173,8 +173,8 @@ public abstract class EnumerationPlainWraps {
      * @param enumeration the enumeration to iterate over
      * @param action the action to perform on each element with its index
      */
-    public static <E> void forEachIndexing(@Nullable Enumeration<E> enumeration, @Nullable BiConsumer<Integer, ? super E> action) {
-        forEachIndexing(enumeration, action, null);
+    public static <E> void forEachIndexed(@Nullable Enumeration<E> enumeration, @Nullable BiConsumer<Integer, ? super E> action) {
+        forEachIndexed(enumeration, action, null);
     }
 
     /**
@@ -185,7 +185,7 @@ public abstract class EnumerationPlainWraps {
      * @param filter the predicate to test each element before performing the action; can be null to process all elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> void forEachIndexing(@Nullable Enumeration<E> enumeration, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void forEachIndexed(@Nullable Enumeration<E> enumeration, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ObjectUtils.anyNull(enumeration, action)) {
             return;
         }
@@ -205,8 +205,8 @@ public abstract class EnumerationPlainWraps {
      * @param enumeration the enumeration to iterate over
      * @param action the action to perform on each element with its index; returns {@code true} to continue, {@code false} to break
      */
-    public static <E> void forEachIndexingBreakable(@Nullable Enumeration<E> enumeration, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
-        forEachIndexingBreakable(enumeration, action, null);
+    public static <E> void forEachIndexedBreakable(@Nullable Enumeration<E> enumeration, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
+        forEachIndexedBreakable(enumeration, action, null);
     }
 
     /**
@@ -217,7 +217,7 @@ public abstract class EnumerationPlainWraps {
      * @param filter the predicate to test each element before performing the action; can be null to process all elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> void forEachIndexingBreakable(@Nullable Enumeration<E> enumeration, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void forEachIndexedBreakable(@Nullable Enumeration<E> enumeration, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ObjectUtils.anyNull(enumeration, action)) {
             return;
         }
@@ -241,7 +241,7 @@ public abstract class EnumerationPlainWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> E forEachIndexingTailing(@Nullable Enumeration<E> enumeration, @Nullable BiConsumer<Integer, ? super E> action) {
+    public static <E> E forEachIndexedTailed(@Nullable Enumeration<E> enumeration, @Nullable BiConsumer<Integer, ? super E> action) {
         if (ObjectUtils.anyNull(enumeration, action)) {
             return null;
         }

@@ -396,7 +396,7 @@ public abstract class ArrayUtilsWraps {
             return null;
         }
         E[] result = (E[]) Array.newInstance(expectType, ArrayUtils.getLength(sources));
-        forEachIndexing(sources, (index, source) -> result[index] = ObjectUtilsWraps.castAs(source, expectType));
+        forEachIndexed(sources, (index, source) -> result[index] = ObjectUtilsWraps.castAs(source, expectType));
         return ArrayUtils.isEmpty(result) ? null : result;
     }
 
@@ -1066,7 +1066,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Boolean forEachTailing(@Nullable boolean[] array, @Nullable Consumer<Boolean> action) {
+    public static Boolean forEachTailed(@Nullable boolean[] array, @Nullable Consumer<Boolean> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1089,7 +1089,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Byte forEachTailing(@Nullable byte[] array, @Nullable Consumer<Byte> action) {
+    public static Byte forEachTailed(@Nullable byte[] array, @Nullable Consumer<Byte> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1112,7 +1112,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Character forEachTailing(@Nullable char[] array, @Nullable Consumer<Character> action) {
+    public static Character forEachTailed(@Nullable char[] array, @Nullable Consumer<Character> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1135,7 +1135,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Double forEachTailing(@Nullable double[] array, @Nullable Consumer<Double> action) {
+    public static Double forEachTailed(@Nullable double[] array, @Nullable Consumer<Double> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1158,7 +1158,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Float forEachTailing(@Nullable float[] array, @Nullable Consumer<Float> action) {
+    public static Float forEachTailed(@Nullable float[] array, @Nullable Consumer<Float> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1181,7 +1181,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Integer forEachTailing(@Nullable int[] array, @Nullable Consumer<Integer> action) {
+    public static Integer forEachTailed(@Nullable int[] array, @Nullable Consumer<Integer> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1204,7 +1204,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Long forEachTailing(@Nullable long[] array, @Nullable Consumer<Long> action) {
+    public static Long forEachTailed(@Nullable long[] array, @Nullable Consumer<Long> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1227,7 +1227,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Short forEachTailing(@Nullable short[] array, @Nullable Consumer<Short> action) {
+    public static Short forEachTailed(@Nullable short[] array, @Nullable Consumer<Short> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1250,7 +1250,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> E forEachTailing(@Nullable E[] array, @Nullable Consumer<? super E> action) {
+    public static <E> E forEachTailed(@Nullable E[] array, @Nullable Consumer<? super E> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1269,8 +1269,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexing(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
-        forEachIndexing(array, action, null);
+    public static void forEachIndexed(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
@@ -1283,7 +1283,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexing(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
+    public static void forEachIndexed(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1304,8 +1304,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexing(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
-        forEachIndexing(array, action, null);
+    public static void forEachIndexed(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
@@ -1318,7 +1318,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexing(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action, @Nullable BiPredicate<Integer, Byte> filter) {
+    public static void forEachIndexed(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action, @Nullable BiPredicate<Integer, Byte> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1339,8 +1339,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexing(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
-        forEachIndexing(array, action, null);
+    public static void forEachIndexed(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
@@ -1353,7 +1353,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexing(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
+    public static void forEachIndexed(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1374,8 +1374,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexing(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
-        forEachIndexing(array, action, null);
+    public static void forEachIndexed(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
@@ -1388,7 +1388,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexing(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action, @Nullable BiPredicate<Integer, Double> filter) {
+    public static void forEachIndexed(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action, @Nullable BiPredicate<Integer, Double> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1409,8 +1409,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexing(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
-        forEachIndexing(array, action, null);
+    public static void forEachIndexed(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
@@ -1423,7 +1423,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexing(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action, @Nullable BiPredicate<Integer, Float> filter) {
+    public static void forEachIndexed(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action, @Nullable BiPredicate<Integer, Float> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1444,8 +1444,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexing(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
-        forEachIndexing(array, action, null);
+    public static void forEachIndexed(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
@@ -1458,7 +1458,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexing(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action, @Nullable BiPredicate<Integer, Integer> filter) {
+    public static void forEachIndexed(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action, @Nullable BiPredicate<Integer, Integer> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1479,8 +1479,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexing(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
-        forEachIndexing(array, action, null);
+    public static void forEachIndexed(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
@@ -1493,7 +1493,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexing(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action, @Nullable BiPredicate<Integer, Long> filter) {
+    public static void forEachIndexed(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action, @Nullable BiPredicate<Integer, Long> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1514,8 +1514,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexing(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
-        forEachIndexing(array, action, null);
+    public static void forEachIndexed(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
@@ -1528,7 +1528,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexing(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action, @Nullable BiPredicate<Integer, Short> filter) {
+    public static void forEachIndexed(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action, @Nullable BiPredicate<Integer, Short> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1549,15 +1549,15 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static <E> void forEachIndexing(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
-        forEachIndexing(array, action, null);
+    public static <E> void forEachIndexed(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
+        forEachIndexed(array, action, null);
     }
 
     /**
      * @see org.apache.commons.collections4.IteratorUtils#forEach
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> void forEachIndexing(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void forEachIndexed(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1578,8 +1578,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexingBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static void forEachIndexedBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1592,7 +1592,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexingBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
+    public static void forEachIndexedBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1613,8 +1613,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexingBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static void forEachIndexedBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1627,7 +1627,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexingBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action, @Nullable BiPredicate<Integer, Byte> filter) {
+    public static void forEachIndexedBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action, @Nullable BiPredicate<Integer, Byte> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1648,8 +1648,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexingBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static void forEachIndexedBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1662,7 +1662,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexingBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action, @Nullable BiPredicate<Integer, Character> filter) {
+    public static void forEachIndexedBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action, @Nullable BiPredicate<Integer, Character> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1683,8 +1683,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexingBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static void forEachIndexedBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1697,7 +1697,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexingBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action, @Nullable BiPredicate<Integer, Double> filter) {
+    public static void forEachIndexedBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action, @Nullable BiPredicate<Integer, Double> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1718,8 +1718,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexingBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static void forEachIndexedBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1732,7 +1732,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexingBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action, @Nullable BiPredicate<Integer, Float> filter) {
+    public static void forEachIndexedBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action, @Nullable BiPredicate<Integer, Float> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1753,8 +1753,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexingBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static void forEachIndexedBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1767,7 +1767,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexingBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action, @Nullable BiPredicate<Integer, Integer> filter) {
+    public static void forEachIndexedBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action, @Nullable BiPredicate<Integer, Integer> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1788,8 +1788,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexingBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static void forEachIndexedBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1802,7 +1802,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexingBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action, @Nullable BiPredicate<Integer, Long> filter) {
+    public static void forEachIndexedBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action, @Nullable BiPredicate<Integer, Long> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1823,8 +1823,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachIndexingBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static void forEachIndexedBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1837,7 +1837,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachIndexingBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action, @Nullable BiPredicate<Integer, Short> filter) {
+    public static void forEachIndexedBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action, @Nullable BiPredicate<Integer, Short> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1858,8 +1858,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static <E> void forEachIndexingBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
-        forEachIndexingBreakable(array, action, null);
+    public static <E> void forEachIndexedBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
+        forEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -1872,7 +1872,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> void forEachIndexingBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void forEachIndexedBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -1897,7 +1897,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Boolean forEachIndexingTailing(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
+    public static Boolean forEachIndexedTailed(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1920,7 +1920,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Byte forEachIndexingTailing(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
+    public static Byte forEachIndexedTailed(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1943,7 +1943,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Character forEachIndexingTailing(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
+    public static Character forEachIndexedTailed(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1966,7 +1966,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Double forEachIndexingTailing(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
+    public static Double forEachIndexedTailed(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -1989,7 +1989,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Float forEachIndexingTailing(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
+    public static Float forEachIndexedTailed(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -2012,7 +2012,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Integer forEachIndexingTailing(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
+    public static Integer forEachIndexedTailed(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -2035,7 +2035,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Long forEachIndexingTailing(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
+    public static Long forEachIndexedTailed(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -2058,7 +2058,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Short forEachIndexingTailing(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
+    public static Short forEachIndexedTailed(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -2081,7 +2081,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> E forEachIndexingTailing(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
+    public static <E> E forEachIndexedTailed(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -2224,7 +2224,7 @@ public abstract class ArrayUtilsWraps {
             return null;
         }
         List<Integer> result = new ArrayList<>();
-        forEachIndexing(array, (index, item) -> {
+        forEachIndexed(array, (index, item) -> {
             if (filter.test(item)) {
                 result.add(index);
             }
@@ -4204,7 +4204,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Boolean reverseForEachHeading(@Nullable boolean[] array, @Nullable Consumer<Boolean> action) {
+    public static Boolean reverseForEachHeaded(@Nullable boolean[] array, @Nullable Consumer<Boolean> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4227,7 +4227,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Byte reverseForEachHeading(@Nullable byte[] array, @Nullable Consumer<Byte> action) {
+    public static Byte reverseForEachHeaded(@Nullable byte[] array, @Nullable Consumer<Byte> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4250,7 +4250,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Character reverseForEachHeading(@Nullable char[] array, @Nullable Consumer<Character> action) {
+    public static Character reverseForEachHeaded(@Nullable char[] array, @Nullable Consumer<Character> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4273,7 +4273,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Double reverseForEachHeading(@Nullable double[] array, @Nullable Consumer<Double> action) {
+    public static Double reverseForEachHeaded(@Nullable double[] array, @Nullable Consumer<Double> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4296,7 +4296,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Float reverseForEachHeading(@Nullable float[] array, @Nullable Consumer<Float> action) {
+    public static Float reverseForEachHeaded(@Nullable float[] array, @Nullable Consumer<Float> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4319,7 +4319,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Integer reverseForEachHeading(@Nullable int[] array, @Nullable Consumer<Integer> action) {
+    public static Integer reverseForEachHeaded(@Nullable int[] array, @Nullable Consumer<Integer> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4342,7 +4342,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Long reverseForEachHeading(@Nullable long[] array, @Nullable Consumer<Long> action) {
+    public static Long reverseForEachHeaded(@Nullable long[] array, @Nullable Consumer<Long> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4365,7 +4365,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Short reverseForEachHeading(@Nullable short[] array, @Nullable Consumer<Short> action) {
+    public static Short reverseForEachHeaded(@Nullable short[] array, @Nullable Consumer<Short> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4388,7 +4388,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> E reverseForEachHeading(@Nullable E[] array, @Nullable Consumer<? super E> action) {
+    public static <E> E reverseForEachHeaded(@Nullable E[] array, @Nullable Consumer<? super E> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -4407,8 +4407,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexing(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
-        reverseForEachIndexing(array, action, null);
+    public static void reverseForEachIndexed(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4421,7 +4421,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexing(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
+    public static void reverseForEachIndexed(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4441,8 +4441,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexing(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
-        reverseForEachIndexing(array, action, null);
+    public static void reverseForEachIndexed(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4455,7 +4455,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexing(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action, @Nullable BiPredicate<Integer, Byte> filter) {
+    public static void reverseForEachIndexed(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action, @Nullable BiPredicate<Integer, Byte> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4475,8 +4475,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexing(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
-        reverseForEachIndexing(array, action, null);
+    public static void reverseForEachIndexed(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4489,7 +4489,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexing(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
+    public static void reverseForEachIndexed(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4509,8 +4509,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexing(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
-        reverseForEachIndexing(array, action, null);
+    public static void reverseForEachIndexed(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4523,7 +4523,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexing(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action, @Nullable BiPredicate<Integer, Double> filter) {
+    public static void reverseForEachIndexed(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action, @Nullable BiPredicate<Integer, Double> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4543,8 +4543,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexing(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
-        reverseForEachIndexing(array, action, null);
+    public static void reverseForEachIndexed(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4557,7 +4557,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexing(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action, @Nullable BiPredicate<Integer, Float> filter) {
+    public static void reverseForEachIndexed(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action, @Nullable BiPredicate<Integer, Float> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4577,8 +4577,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexing(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
-        reverseForEachIndexing(array, action, null);
+    public static void reverseForEachIndexed(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4591,7 +4591,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexing(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action, @Nullable BiPredicate<Integer, Integer> filter) {
+    public static void reverseForEachIndexed(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action, @Nullable BiPredicate<Integer, Integer> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4611,8 +4611,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexing(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
-        reverseForEachIndexing(array, action, null);
+    public static void reverseForEachIndexed(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4625,7 +4625,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexing(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action, @Nullable BiPredicate<Integer, Long> filter) {
+    public static void reverseForEachIndexed(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action, @Nullable BiPredicate<Integer, Long> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4645,8 +4645,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexing(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
-        reverseForEachIndexing(array, action, null);
+    public static void reverseForEachIndexed(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4659,7 +4659,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexing(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action, @Nullable BiPredicate<Integer, Short> filter) {
+    public static void reverseForEachIndexed(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action, @Nullable BiPredicate<Integer, Short> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4679,8 +4679,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static <E> void reverseForEachIndexing(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
-        reverseForEachIndexing(array, action, null);
+    public static <E> void reverseForEachIndexed(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
+        reverseForEachIndexed(array, action, null);
     }
 
     /**
@@ -4693,7 +4693,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> void reverseForEachIndexing(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void reverseForEachIndexed(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4713,8 +4713,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexingBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static void reverseForEachIndexedBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4727,7 +4727,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexingBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
+    public static void reverseForEachIndexedBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4747,8 +4747,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexingBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static void reverseForEachIndexedBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4761,7 +4761,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexingBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action, @Nullable BiPredicate<Integer, Byte> filter) {
+    public static void reverseForEachIndexedBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action, @Nullable BiPredicate<Integer, Byte> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4781,8 +4781,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexingBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static void reverseForEachIndexedBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4795,7 +4795,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexingBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action, @Nullable BiPredicate<Integer, Character> filter) {
+    public static void reverseForEachIndexedBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action, @Nullable BiPredicate<Integer, Character> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4815,8 +4815,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexingBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static void reverseForEachIndexedBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4829,7 +4829,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexingBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action, @Nullable BiPredicate<Integer, Double> filter) {
+    public static void reverseForEachIndexedBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action, @Nullable BiPredicate<Integer, Double> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4849,8 +4849,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexingBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static void reverseForEachIndexedBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4863,7 +4863,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexingBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action, @Nullable BiPredicate<Integer, Float> filter) {
+    public static void reverseForEachIndexedBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action, @Nullable BiPredicate<Integer, Float> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4883,8 +4883,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexingBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static void reverseForEachIndexedBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4897,7 +4897,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexingBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action, @Nullable BiPredicate<Integer, Integer> filter) {
+    public static void reverseForEachIndexedBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action, @Nullable BiPredicate<Integer, Integer> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4917,8 +4917,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexingBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static void reverseForEachIndexedBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4931,7 +4931,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexingBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action, @Nullable BiPredicate<Integer, Long> filter) {
+    public static void reverseForEachIndexedBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action, @Nullable BiPredicate<Integer, Long> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4951,8 +4951,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachIndexingBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static void reverseForEachIndexedBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4965,7 +4965,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachIndexingBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action, @Nullable BiPredicate<Integer, Short> filter) {
+    public static void reverseForEachIndexedBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action, @Nullable BiPredicate<Integer, Short> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -4985,8 +4985,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static <E> void reverseForEachIndexingBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
-        reverseForEachIndexingBreakable(array, action, null);
+    public static <E> void reverseForEachIndexedBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
+        reverseForEachIndexedBreakable(array, action, null);
     }
 
     /**
@@ -4999,7 +4999,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> void reverseForEachIndexingBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void reverseForEachIndexedBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return;
         }
@@ -5023,7 +5023,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Boolean reverseForEachIndexingHeading(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
+    public static Boolean reverseForEachIndexedHeaded(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5046,7 +5046,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Byte reverseForEachIndexingHeading(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
+    public static Byte reverseForEachIndexedHeaded(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5069,7 +5069,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Character reverseForEachIndexingHeading(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
+    public static Character reverseForEachIndexedHeaded(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5092,7 +5092,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Double reverseForEachIndexingHeading(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
+    public static Double reverseForEachIndexedHeaded(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5115,7 +5115,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Float reverseForEachIndexingHeading(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
+    public static Float reverseForEachIndexedHeaded(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5138,7 +5138,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Integer reverseForEachIndexingHeading(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
+    public static Integer reverseForEachIndexedHeaded(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5161,7 +5161,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Long reverseForEachIndexingHeading(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
+    public static Long reverseForEachIndexedHeaded(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5184,7 +5184,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Short reverseForEachIndexingHeading(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
+    public static Short reverseForEachIndexedHeaded(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5207,7 +5207,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> E reverseForEachIndexingHeading(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
+    public static <E> E reverseForEachIndexedHeaded(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
         if (ArrayUtils.isEmpty(array) || action == null) {
             return null;
         }
@@ -5300,7 +5300,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Object forEachObjectTailing(@Nullable Object array, @Nullable Consumer<Object> action) {
+    public static Object forEachObjectTailed(@Nullable Object array, @Nullable Consumer<Object> action) {
         if (ObjectUtils.anyNull(array, action) || !array.getClass().isArray()) {
             return null;
         }
@@ -5319,8 +5319,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachObjectIndexing(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action) {
-        forEachObjectIndexing(array, action, null);
+    public static void forEachObjectIndexed(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action) {
+        forEachObjectIndexed(array, action, null);
     }
 
     /**
@@ -5333,7 +5333,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachObjectIndexing(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action, @Nullable BiPredicate<Integer, Object> filter) {
+    public static void forEachObjectIndexed(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action, @Nullable BiPredicate<Integer, Object> filter) {
         if (ObjectUtils.anyNull(array, action) || !array.getClass().isArray()) {
             return;
         }
@@ -5354,8 +5354,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void forEachObjectIndexingBreakable(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action) {
-        forEachObjectIndexingBreakable(array, action, null);
+    public static void forEachObjectIndexedBreakable(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action) {
+        forEachObjectIndexedBreakable(array, action, null);
     }
 
     /**
@@ -5368,7 +5368,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void forEachObjectIndexingBreakable(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action, @Nullable BiPredicate<Integer, Object> filter) {
+    public static void forEachObjectIndexedBreakable(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action, @Nullable BiPredicate<Integer, Object> filter) {
         if (ObjectUtils.anyNull(array, action) || !array.getClass().isArray()) {
             return;
         }
@@ -5393,7 +5393,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Object forEachObjectIndexingTailing(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action) {
+    public static Object forEachObjectIndexedTailed(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action) {
         if (ObjectUtils.anyNull(array, action) || !array.getClass().isArray()) {
             return null;
         }
@@ -5482,8 +5482,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachObjectIndexing(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action) {
-        reverseForEachObjectIndexing(array, action, null);
+    public static void reverseForEachObjectIndexed(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action) {
+        reverseForEachObjectIndexed(array, action, null);
     }
 
     /**
@@ -5496,7 +5496,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachObjectIndexing(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action, @Nullable BiPredicate<Integer, Object> filter) {
+    public static void reverseForEachObjectIndexed(@Nullable Object array, @Nullable BiConsumer<Integer, Object> action, @Nullable BiPredicate<Integer, Object> filter) {
         if (ObjectUtils.anyNull(array, action) || !array.getClass().isArray()) {
             return;
         }
@@ -5517,8 +5517,8 @@ public abstract class ArrayUtilsWraps {
      * @param array The source array
      * @param action The action to perform
      */
-    public static void reverseForEachObjectIndexingBreakable(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action) {
-        reverseForEachObjectIndexingBreakable(array, action, null);
+    public static void reverseForEachObjectIndexedBreakable(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action) {
+        reverseForEachObjectIndexedBreakable(array, action, null);
     }
 
     /**
@@ -5531,7 +5531,7 @@ public abstract class ArrayUtilsWraps {
      * @param filter The predicate used to filter elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static void reverseForEachObjectIndexingBreakable(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action, @Nullable BiPredicate<Integer, Object> filter) {
+    public static void reverseForEachObjectIndexedBreakable(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action, @Nullable BiPredicate<Integer, Object> filter) {
         if (ObjectUtils.anyNull(array, action) || !array.getClass().isArray()) {
             return;
         }
@@ -5813,7 +5813,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static Object reverseForEachObjectIndexingHeading(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action) {
+    public static Object reverseForEachObjectIndexedHeaded(@Nullable Object array, @Nullable BiFunction<Integer, Object, Boolean> action) {
         if (ObjectUtils.anyNull(array, action) || !array.getClass().isArray()) {
             return null;
         }

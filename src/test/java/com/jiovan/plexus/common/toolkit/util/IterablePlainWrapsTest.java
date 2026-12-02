@@ -35,18 +35,18 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 class IterablePlainWrapsTest {
     @Test
-    void forEachIndexingTailing() {
+    void forEachIndexedTailed() {
         String methodName = StackTraceWraps.getExecutingMethodName();
         List<Integer> list = CollectionPlainWraps.newArrayListWithin(1, 2, 3);
-        Integer tail = IterablePlainWraps.forEachIndexingTailing(list, (index, item) -> log.info("{}: index = {}, value= {}", methodName, index, item));
+        Integer tail = IterablePlainWraps.forEachIndexedTailed(list, (index, item) -> log.info("{}: index = {}, value= {}", methodName, index, item));
         Assertions.assertTrue(tail != null && tail == 3);
     }
 
     @Test
-    void reverseForEachIndexingHeading() {
+    void reverseForEachIndexedHeaded() {
         String methodName = StackTraceWraps.getExecutingMethodName();
         List<Integer> list = CollectionPlainWraps.newArrayListWithin(1, 2, 3);
-        Integer head = ListPlainWraps.reverseForEachIndexingHeading(list, (index, item) -> log.info("{}: index = {}, value= {}", methodName, index, item));
+        Integer head = ListPlainWraps.reverseForEachIndexedHeaded(list, (index, item) -> log.info("{}: index = {}, value= {}", methodName, index, item));
         Assertions.assertTrue(head != null && head == 1);
     }
 }

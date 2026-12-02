@@ -1405,25 +1405,25 @@ public abstract class StringUtilsWraps {
     }
 
     /**
-     * Performs the forEachCharsIndexing operation.
+     * Performs the forEachCharsIndexed operation.
      *
      * @param sequence The source char sequence
      * @param action The action to perform
      */
-    public static <T extends CharSequence> void forEachCharsIndexing(@Nullable T sequence, @Nullable BiConsumer<Integer, Character> action) {
-        forEachCharsIndexing(sequence, action, null);
+    public static <T extends CharSequence> void forEachCharsIndexed(@Nullable T sequence, @Nullable BiConsumer<Integer, Character> action) {
+        forEachCharsIndexed(sequence, action, null);
     }
 
     /**
-     * Performs the forEachCharsIndexing operation.
+     * Performs the forEachCharsIndexed operation.
      *
      * @param sequence The source char sequence
      * @param action The action to perform
      * @param filter The predicate used to filter values
      */
-    public static <T extends CharSequence> void forEachCharsIndexing(@Nullable T sequence, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
+    public static <T extends CharSequence> void forEachCharsIndexed(@Nullable T sequence, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
         if (StringUtils.isNotEmpty(sequence)) {
-            ArrayUtilsWraps.forEachIndexing(sequence.toString().toCharArray(), action, filter);
+            ArrayUtilsWraps.forEachIndexed(sequence.toString().toCharArray(), action, filter);
         }
     }
 
@@ -4126,25 +4126,25 @@ public abstract class StringUtilsWraps {
     }
 
     /**
-     * Performs the reverseForEachCharsIndexing operation.
+     * Performs the reverseForEachCharsIndexed operation.
      *
      * @param sequence The source char sequence
      * @param action The action to perform
      */
-    public static <T extends CharSequence> void reverseForEachCharsIndexing(@Nullable T sequence, @Nullable BiConsumer<Integer, Character> action) {
-        reverseForEachCharsIndexing(sequence, action, null);
+    public static <T extends CharSequence> void reverseForEachCharsIndexed(@Nullable T sequence, @Nullable BiConsumer<Integer, Character> action) {
+        reverseForEachCharsIndexed(sequence, action, null);
     }
 
     /**
-     * Performs the reverseForEachCharsIndexing operation.
+     * Performs the reverseForEachCharsIndexed operation.
      *
      * @param sequence The source char sequence
      * @param action The action to perform
      * @param filter The predicate used to filter values
      */
-    public static <T extends CharSequence> void reverseForEachCharsIndexing(@Nullable T sequence, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
+    public static <T extends CharSequence> void reverseForEachCharsIndexed(@Nullable T sequence, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
         if (StringUtils.isNotEmpty(sequence)) {
-            ArrayUtilsWraps.reverseForEachIndexing(sequence.toString().toCharArray(), action, filter);
+            ArrayUtilsWraps.reverseForEachIndexed(sequence.toString().toCharArray(), action, filter);
         }
     }
 

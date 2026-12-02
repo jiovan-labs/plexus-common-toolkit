@@ -85,7 +85,7 @@ public abstract class StackTraceWraps {
      * @return the class name with suffix
      */
     @Nonnull
-    public static String getExecutingClassNameAppending(@Nullable String suffix) {
+    public static String appendExecutingClassName(@Nullable String suffix) {
         StackTraceElement trace = ArrayUtils.get(Thread.currentThread().getStackTrace(), 2);
         Objects.requireNonNull(trace);
         return StringUtils.join(trace.getClassName(), suffix);
@@ -100,7 +100,7 @@ public abstract class StackTraceWraps {
      * @return the class name with suffix
      */
     @Nonnull
-    public static String getExecutingClassNameAppending(boolean shortName, @Nullable String suffix) {
+    public static String appendExecutingClassName(boolean shortName, @Nullable String suffix) {
         StackTraceElement trace = ArrayUtils.get(Thread.currentThread().getStackTrace(), 2);
         Objects.requireNonNull(trace);
         String className = shortName ? StringUtils.substringAfterLast(trace.getClassName(), CharVariantConst.DOT) : trace.getClassName();
@@ -115,7 +115,7 @@ public abstract class StackTraceWraps {
      * @return the class name with prefix
      */
     @Nonnull
-    public static String getExecutingClassNamePrepending(@Nullable String prefix) {
+    public static String prependExecutingClassName(@Nullable String prefix) {
         StackTraceElement trace = ArrayUtils.get(Thread.currentThread().getStackTrace(), 2);
         Objects.requireNonNull(trace);
         return StringUtils.join(prefix, trace.getClassName());
@@ -130,7 +130,7 @@ public abstract class StackTraceWraps {
      * @return the class name with prefix
      */
     @Nonnull
-    public static String getExecutingClassNamePrepending(boolean shortName, @Nullable String prefix) {
+    public static String prependExecutingClassName(boolean shortName, @Nullable String prefix) {
         StackTraceElement trace = ArrayUtils.get(Thread.currentThread().getStackTrace(), 2);
         Objects.requireNonNull(trace);
         String className = shortName ? StringUtils.substringAfterLast(trace.getClassName(), CharVariantConst.DOT) : trace.getClassName();
@@ -172,7 +172,7 @@ public abstract class StackTraceWraps {
      * @return the class name, method name and suffix
      */
     @Nonnull
-    public static String getExecutingClassMethodNameAppending(@Nullable String suffix) {
+    public static String appendExecutingClassMethodName(@Nullable String suffix) {
         StackTraceElement trace = ArrayUtils.get(Thread.currentThread().getStackTrace(), 2);
         Objects.requireNonNull(trace);
         return StringUtils.join(trace.getClassName(), CharVariantConst.DOT, trace.getMethodName(), suffix);
@@ -187,7 +187,7 @@ public abstract class StackTraceWraps {
      * @return the class name, method name and suffix
      */
     @Nonnull
-    public static String getExecutingClassMethodNameAppending(boolean shortName, @Nullable String suffix) {
+    public static String appendExecutingClassMethodName(boolean shortName, @Nullable String suffix) {
         StackTraceElement trace = ArrayUtils.get(Thread.currentThread().getStackTrace(), 2);
         Objects.requireNonNull(trace);
         String className = shortName ? StringUtils.substringAfterLast(trace.getClassName(), CharVariantConst.DOT) : trace.getClassName();
@@ -202,7 +202,7 @@ public abstract class StackTraceWraps {
      * @return the prefix, class name and method name
      */
     @Nonnull
-    public static String getExecutingClassMethodNamePrepending(@Nullable String prefix) {
+    public static String prependExecutingClassMethodName(@Nullable String prefix) {
         StackTraceElement trace = ArrayUtils.get(Thread.currentThread().getStackTrace(), 2);
         Objects.requireNonNull(trace);
         return StringUtils.join(prefix, trace.getClassName(), CharVariantConst.DOT, trace.getMethodName());
@@ -217,7 +217,7 @@ public abstract class StackTraceWraps {
      * @return the prefix, class name and method name
      */
     @Nonnull
-    public static String getExecutingClassMethodNamePrepending(boolean shortName, @Nullable String prefix) {
+    public static String prependExecutingClassMethodName(boolean shortName, @Nullable String prefix) {
         StackTraceElement trace = ArrayUtils.get(Thread.currentThread().getStackTrace(), 2);
         Objects.requireNonNull(trace);
         String className = shortName ? StringUtils.substringAfterLast(trace.getClassName(), CharVariantConst.DOT) : trace.getClassName();
@@ -325,7 +325,7 @@ public abstract class StackTraceWraps {
      */
     @Nullable
     @SuppressWarnings("ConstantValue")
-    public static String getTracingClassMethodNameAppending(int index, @Nullable String suffix) {
+    public static String appendTracingClassMethodName(int index, @Nullable String suffix) {
         if (index < 0) {
             return null;
         }
@@ -344,7 +344,7 @@ public abstract class StackTraceWraps {
      */
     @Nullable
     @SuppressWarnings({"ConstantValue", "DuplicatedCode"})
-    public static String getTracingClassMethodNameAppending(int index, boolean shortName, @Nullable String suffix) {
+    public static String appendTracingClassMethodName(int index, boolean shortName, @Nullable String suffix) {
         if (index < 0) {
             return null;
         }
@@ -366,7 +366,7 @@ public abstract class StackTraceWraps {
      */
     @Nullable
     @SuppressWarnings("ConstantValue")
-    public static String getTracingClassMethodNamePrepending(int index, @Nullable String prefix) {
+    public static String prependTracingClassMethodName(int index, @Nullable String prefix) {
         if (index < 0) {
             return null;
         }
@@ -385,7 +385,7 @@ public abstract class StackTraceWraps {
      */
     @Nullable
     @SuppressWarnings({"ConstantValue", "DuplicatedCode"})
-    public static String getTracingClassMethodNamePrepending(int index, boolean shortName, @Nullable String prefix) {
+    public static String prependTracingClassMethodName(int index, boolean shortName, @Nullable String prefix) {
         if (index < 0) {
             return null;
         }

@@ -149,7 +149,7 @@ public abstract class CharUtilsWraps {
             return null;
         }
         String[] result = new String[ArrayUtils.getLength(chars)];
-        ArrayUtilsWraps.forEachIndexing(chars, (index, item) -> result[index] = CharUtils.toString(chars[index]));
+        ArrayUtilsWraps.forEachIndexed(chars, (index, item) -> result[index] = CharUtils.toString(chars[index]));
         return result;
     }
 

@@ -183,7 +183,7 @@ public abstract class IteratorPlainWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> E forEachTailing(@Nullable Iterator<E> iterator, @Nullable Consumer<? super E> action) {
+    public static <E> E forEachTailed(@Nullable Iterator<E> iterator, @Nullable Consumer<? super E> action) {
         if (ObjectUtils.anyNull(iterator, action)) {
             return null;
         }
@@ -204,8 +204,8 @@ public abstract class IteratorPlainWraps {
      * @param iterator The source iterator
      * @param action The action to perform
      */
-    public static <E> void forEachIndexing(@Nullable Iterator<E> iterator, @Nullable BiConsumer<Integer, ? super E> action) {
-        forEachIndexing(iterator, action, null);
+    public static <E> void forEachIndexed(@Nullable Iterator<E> iterator, @Nullable BiConsumer<Integer, ? super E> action) {
+        forEachIndexed(iterator, action, null);
     }
 
     /**
@@ -216,7 +216,7 @@ public abstract class IteratorPlainWraps {
      * @param filter The predicate used to select elements
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> void forEachIndexing(@Nullable Iterator<E> iterator, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void forEachIndexed(@Nullable Iterator<E> iterator, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ObjectUtils.anyNull(iterator, action)) {
             return;
         }
@@ -236,8 +236,8 @@ public abstract class IteratorPlainWraps {
      * @param iterator The source iterator
      * @param action The action to perform
      */
-    public static <E> void forEachIndexingBreakable(@Nullable Iterator<E> iterator, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
-        forEachIndexingBreakable(iterator, action, null);
+    public static <E> void forEachIndexedBreakable(@Nullable Iterator<E> iterator, @Nullable BiFunction<Integer, ? super E, Boolean> action) {
+        forEachIndexedBreakable(iterator, action, null);
     }
 
     /**
@@ -248,7 +248,7 @@ public abstract class IteratorPlainWraps {
      * @param filter The filter to choose items
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> void forEachIndexingBreakable(@Nullable Iterator<E> iterator, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> void forEachIndexedBreakable(@Nullable Iterator<E> iterator, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ObjectUtils.anyNull(iterator, action)) {
             return;
         }
@@ -274,7 +274,7 @@ public abstract class IteratorPlainWraps {
      */
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> E forEachIndexingTailing(@Nullable Iterator<E> iterator, @Nullable BiConsumer<Integer, ? super E> action) {
+    public static <E> E forEachIndexedTailed(@Nullable Iterator<E> iterator, @Nullable BiConsumer<Integer, ? super E> action) {
         if (ObjectUtils.anyNull(iterator, action)) {
             return null;
         }
@@ -632,7 +632,7 @@ public abstract class IteratorPlainWraps {
      * @return true when at least one element was removed
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
-    public static <E> boolean removeIfIndexing(@Nullable Iterator<E> iterator, @Nullable BiPredicate<Integer, ? super E> filter) {
+    public static <E> boolean removeIfIndexed(@Nullable Iterator<E> iterator, @Nullable BiPredicate<Integer, ? super E> filter) {
         if (ObjectUtils.anyNull(iterator, filter)) {
             return false;
         }
