@@ -17,6 +17,7 @@
 package com.jiovan.plexus.common.toolkit.structure;
 
 
+import java.io.Serial;
 import javax.swing.text.html.HTML;
 import jakarta.annotation.Nullable;
 import lombok.Getter;
@@ -30,6 +31,9 @@ import lombok.Getter;
 @Getter
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public class HtmlLinkStruct extends HtmlTagStruct {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     public static final String DEFAULT_REL = "stylesheet";    // $NON-NLS-1$
     public static final String DEFAULT_TYPE = "text/css";    // $NON-NLS-1$
     private String href;

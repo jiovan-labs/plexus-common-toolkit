@@ -33,7 +33,7 @@ import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang3.StringUtils;
 import com.jiovan.plexus.common.toolkit.constant.CharVariantConst;
 import com.jiovan.plexus.common.toolkit.constant.RegexVariantConst;
-import com.jiovan.plexus.common.toolkit.structure.BufferedImageStruct;
+import com.jiovan.plexus.common.toolkit.model.BufferedImageModel;
 
 
 /**
@@ -128,7 +128,7 @@ public abstract class Base64UtilsWraps {
      * @throws IOException if an I/O error occurs while reading the image
      */
     @Nullable
-    public static BufferedImageStruct decodeToImage(@Nullable String base64) throws IOException {
+    public static BufferedImageModel decodeToImage(@Nullable String base64) throws IOException {
         byte[] imageBytes = decodeToImageBytes(base64);
         if (imageBytes == null) {
             return null;
@@ -137,7 +137,7 @@ public abstract class Base64UtilsWraps {
         if (StringUtils.isBlank(formatName)) {
             return null;
         }
-        return new BufferedImageStruct(ImageIO.read(new ByteArrayInputStream(imageBytes)), formatName);
+        return new BufferedImageModel(ImageIO.read(new ByteArrayInputStream(imageBytes)), formatName);
     }
 
     /**
@@ -148,7 +148,7 @@ public abstract class Base64UtilsWraps {
      * @return the decoded image structure, or null when the input is invalid or an error occurs
      */
     @Nullable
-    public static BufferedImageStruct decodeToImageQuietly(@Nullable String base64) {
+    public static BufferedImageModel decodeToImageQuietly(@Nullable String base64) {
         try {
             return decodeToImage(base64);
         } catch (Exception ignored) {
@@ -215,7 +215,7 @@ public abstract class Base64UtilsWraps {
         if (StringUtils.isBlank(base64) || stream == null) {
             return false;
         }
-        BufferedImageStruct imageStruct = decodeToImage(base64);
+        BufferedImageModel imageStruct = decodeToImage(base64);
         if (imageStruct == null || imageStruct.getImage() == null) {
             return false;
         }

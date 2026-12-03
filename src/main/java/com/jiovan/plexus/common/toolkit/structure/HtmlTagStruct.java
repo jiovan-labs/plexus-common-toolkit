@@ -17,7 +17,7 @@
 package com.jiovan.plexus.common.toolkit.structure;
 
 
-import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -35,6 +35,7 @@ import com.jiovan.plexus.common.toolkit.util.ArrayUtilsWraps;
 import com.jiovan.plexus.common.toolkit.util.CollectionPlainWraps;
 import com.jiovan.plexus.common.toolkit.util.ListPlainWraps;
 import com.jiovan.plexus.common.toolkit.util.MapPlainWraps;
+import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 import lombok.experimental.Accessors;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -52,6 +53,9 @@ import lombok.Setter;
 @Setter
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public class HtmlTagStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private HTML.Tag tag;
     private String name;
     private String id;

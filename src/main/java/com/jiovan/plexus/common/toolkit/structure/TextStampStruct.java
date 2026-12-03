@@ -17,7 +17,7 @@
 package com.jiovan.plexus.common.toolkit.structure;
 
 
-import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -32,6 +32,7 @@ import com.jiovan.plexus.common.toolkit.util.ArrayUtilsWraps;
 import com.jiovan.plexus.common.toolkit.util.CharSequenceWraps;
 import com.jiovan.plexus.common.toolkit.util.CollectionPlainWraps;
 import com.jiovan.plexus.common.toolkit.util.ListPlainWraps;
+import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 import lombok.experimental.Accessors;
 import lombok.extern.slf4j.Slf4j;
 import lombok.Data;
@@ -49,6 +50,9 @@ import lombok.NoArgsConstructor;
 @Slf4j
 @SuppressWarnings({"unused", "WeakerAccess", "UnusedReturnValue"})
 public class TextStampStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private final List<String> texts = new ArrayList<>();
     private LocalDateTime timestamp = LocalDateTime.now();
 

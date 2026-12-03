@@ -14,27 +14,9 @@
  * limitations under the License.
  */
 
-package com.jiovan.plexus.common.toolkit.structure;
-
-
-import java.awt.image.BufferedImage;
-import lombok.experimental.Accessors;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 
 /**
- * Structure with a raw image and its ImageIO format name
- *
- * @author David Hsing
+ * Model classes
  */
-@Accessors(chain = true)
-@NoArgsConstructor
-@AllArgsConstructor
-@Data
-@SuppressWarnings("unused")
-public class BufferedImageStruct {
-    private BufferedImage image;
-    private String format;
-}
+
+package com.jiovan.plexus.common.toolkit.model;

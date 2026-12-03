@@ -17,6 +17,7 @@
 package com.jiovan.plexus.common.toolkit.structure;
 
 
+import java.io.Serial;
 import java.util.List;
 import javax.swing.text.html.HTML;
 import jakarta.annotation.Nullable;
@@ -29,6 +30,9 @@ import jakarta.annotation.Nullable;
  */
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public class HtmlStyleStruct extends HtmlTagStruct {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     public static final String DEFAULT_TYPE = "text/css";    // $NON-NLS-1$
 
     /**

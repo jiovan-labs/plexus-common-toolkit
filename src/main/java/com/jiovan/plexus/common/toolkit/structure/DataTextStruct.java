@@ -17,6 +17,7 @@
 package com.jiovan.plexus.common.toolkit.structure;
 
 
+import java.io.Serial;
 import java.util.Collection;
 import jakarta.annotation.Nullable;
 import lombok.experimental.Accessors;
@@ -40,6 +41,9 @@ import lombok.NoArgsConstructor;
 @EqualsAndHashCode(callSuper = true)
 @SuppressWarnings("unused")
 public class DataTextStruct<T> extends TextStampStruct {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private T data;
 
     /**

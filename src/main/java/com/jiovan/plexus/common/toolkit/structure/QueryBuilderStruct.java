@@ -17,6 +17,7 @@
 package com.jiovan.plexus.common.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +40,9 @@ import lombok.Setter;
 @Setter
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public class QueryBuilderStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private String combinator;
     private String id;
     private String field;

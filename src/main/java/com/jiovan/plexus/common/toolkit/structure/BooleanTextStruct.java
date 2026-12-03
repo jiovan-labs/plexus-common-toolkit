@@ -17,6 +17,7 @@
 package com.jiovan.plexus.common.toolkit.structure;
 
 
+import java.io.Serial;
 import java.util.Collection;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
@@ -39,6 +40,9 @@ import lombok.NoArgsConstructor;
 @EqualsAndHashCode(callSuper = true)
 @SuppressWarnings("unused")
 public class BooleanTextStruct extends TextStampStruct {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private boolean success = false;
 
     /**
