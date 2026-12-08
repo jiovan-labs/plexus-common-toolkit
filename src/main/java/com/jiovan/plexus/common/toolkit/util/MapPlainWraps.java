@@ -2026,11 +2026,14 @@ public abstract class MapPlainWraps {
     }
 
     /**
-     * Creates a new hash map if null.
+     * Returns a HashMap containing the given map entries, or an empty one when the source is null
      *
-     * @param map The source map
+     * The source is returned as is when it is already a HashMap, otherwise its entries are copied into a new HashMap.
+     * Mutating the result also mutates the source in the first case, use {@link #newHashMapWithin(Map)} for an independent copy.
      *
-     * @return the new instance
+     * @param map The source map, may be null
+     *
+     * @return a HashMap containing the entries, never null
      */
     @Nonnull
     public static <K, V> HashMap<K, V> newHashMapIfNull(@Nullable Map<K, V> map) {
@@ -2169,11 +2172,14 @@ public abstract class MapPlainWraps {
     }
 
     /**
-     * Creates a new concurrent hash map if null.
+     * Returns a ConcurrentHashMap containing the given map entries, or an empty one when the source is null
      *
-     * @param map The source map
+     * The source is returned as is when it is already a ConcurrentHashMap, otherwise its entries are copied into a new one.
+     * Mutating the result also mutates the source in the first case, use {@link #newConcurrentHashMapWithin(Map)} for an independent copy.
      *
-     * @return the new instance
+     * @param map The source map, may be null
+     *
+     * @return a ConcurrentHashMap containing the entries, never null
      */
     @Nonnull
     public static <K, V> ConcurrentHashMap<K, V> newConcurrentHashMapIfNull(@Nullable Map<K, V> map) {
@@ -2330,11 +2336,14 @@ public abstract class MapPlainWraps {
     }
 
     /**
-     * Creates a new linked hash map if null.
+     * Returns a LinkedHashMap containing the given map entries, or an empty one when the source is null
      *
-     * @param map The source map
+     * The source is returned as is when it is already a LinkedHashMap, otherwise its entries are copied into a new one.
+     * Mutating the result also mutates the source in the first case, use {@link #newLinkedHashMapWithin(Map)} for an independent copy.
      *
-     * @return the new instance
+     * @param map The source map, may be null
+     *
+     * @return a LinkedHashMap containing the entries, never null
      */
     @Nonnull
     public static <K, V> LinkedHashMap<K, V> newLinkedHashMapIfNull(@Nullable Map<K, V> map) {
@@ -2473,11 +2482,14 @@ public abstract class MapPlainWraps {
     }
 
     /**
-     * Creates a new tree map if null.
+     * Returns a TreeMap containing the given map entries, or an empty one when the source is null
      *
-     * @param map The source map
+     * The source is returned as is when it is already a TreeMap, otherwise its entries are copied into a new one.
+     * Mutating the result also mutates the source in the first case, use {@link #newTreeMapWithin(Map)} for an independent copy.
      *
-     * @return the new instance
+     * @param map The source map, may be null
+     *
+     * @return a TreeMap containing the entries, never null
      */
     @Nonnull
     public static <K extends Comparable<?>, V> TreeMap<K, V> newTreeMapIfNull(@Nullable Map<K, V> map) {
@@ -2614,11 +2626,14 @@ public abstract class MapPlainWraps {
     }
 
     /**
-     * Creates a new hashtable if null.
+     * Returns a Hashtable containing the given map entries, or an empty one when the source is null
      *
-     * @param map The source map
+     * The source is returned as is when it is already a Hashtable, otherwise its entries are copied into a new one.
+     * Mutating the result also mutates the source in the first case, use {@link #newHashtableWithin(Map)} for an independent copy.
      *
-     * @return the new instance
+     * @param map The source map, may be null
+     *
+     * @return a Hashtable containing the entries, never null
      */
     @Nonnull
     public static <K, V> Hashtable<K, V> newHashtableIfNull(@Nullable Map<K, V> map) {
@@ -2645,7 +2660,7 @@ public abstract class MapPlainWraps {
      * @return the new instance
      */
     @Nonnull
-    public static <K, V> Hashtable<K, V> newHashTableWithin(@Nullable Map<? extends K, ? extends V> map) {
+    public static <K, V> Hashtable<K, V> newHashtableWithin(@Nullable Map<? extends K, ? extends V> map) {
         return (map != null ) ? new Hashtable<>(map) : new Hashtable<>();
     }
 
@@ -2658,7 +2673,7 @@ public abstract class MapPlainWraps {
      * @return the new instance
      */
     @Nonnull
-    public static <K, V> Hashtable<K, V> newHashTableWithin(@Nullable K key, @Nullable V value) {
+    public static <K, V> Hashtable<K, V> newHashtableWithin(@Nullable K key, @Nullable V value) {
         Hashtable<K, V> table = new Hashtable<>(1);
         if (ObjectUtils.allNotNull(key, value)) {
             table.put(key, value);
@@ -2677,7 +2692,7 @@ public abstract class MapPlainWraps {
      * @return the new instance
      */
     @Nonnull
-    public static <K, V> Hashtable<K, V> newHashTableWithin(@Nullable K key1, @Nullable V value1, @Nullable K key2, @Nullable V value2) {
+    public static <K, V> Hashtable<K, V> newHashtableWithin(@Nullable K key1, @Nullable V value1, @Nullable K key2, @Nullable V value2) {
         Hashtable<K, V> table = new Hashtable<>(2);
         if (ObjectUtils.allNotNull(key1, value1)) {
             table.put(key1, value1);
@@ -2701,7 +2716,7 @@ public abstract class MapPlainWraps {
      * @return the new instance
      */
     @Nonnull
-    public static <K, V> Hashtable<K, V> newHashTableWithin(@Nullable K key1, @Nullable V value1, @Nullable K key2, @Nullable V value2, @Nullable K key3, @Nullable V value3) {
+    public static <K, V> Hashtable<K, V> newHashtableWithin(@Nullable K key1, @Nullable V value1, @Nullable K key2, @Nullable V value2, @Nullable K key3, @Nullable V value3) {
         Hashtable<K, V> table = new Hashtable<>(3);
         if (ObjectUtils.allNotNull(key1, value1)) {
             table.put(key1, value1);

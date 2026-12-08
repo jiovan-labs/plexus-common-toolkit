@@ -1778,13 +1778,14 @@ public abstract class CollectionPlainWraps {
     }
 
     /**
-     * Returns an ArrayList containing the given collection elements.
+     * Returns an ArrayList containing the given collection elements, or an empty one when the source is null
      *
-     * The original list is reused when it is already an ArrayList.
+     * The source is returned as is when it is already an ArrayList, otherwise its elements are copied into a new ArrayList.
+     * Mutating the result also mutates the source in the first case, use {@link #newArrayListWithin(Collection)} for an independent copy.
      *
-     * @param collection The source collection
+     * @param collection The source collection, may be null
      *
-     * @return an ArrayList containing the elements
+     * @return an ArrayList containing the elements, never null
      */
     @Nonnull
     public static <E> ArrayList<E> newArrayListIfNull(@Nullable Collection<E> collection) {
@@ -1905,13 +1906,14 @@ public abstract class CollectionPlainWraps {
     }
 
     /**
-     * Returns a CopyOnWriteArrayList containing the given collection elements.
+     * Returns a CopyOnWriteArrayList containing the given collection elements, or an empty one when the source is null
      *
-     * The original list is reused when it has the requested type.
+     * The source is returned as is when it is already a CopyOnWriteArrayList, otherwise its elements are copied into a new one.
+     * Mutating the result also mutates the source in the first case, use {@link #newCopyOnWriteArrayListWithin(Collection)} for an independent copy.
      *
-     * @param collection The source collection
+     * @param collection The source collection, may be null
      *
-     * @return a CopyOnWriteArrayList containing the elements
+     * @return a CopyOnWriteArrayList containing the elements, never null
      */
     @Nonnull
     public static <E> CopyOnWriteArrayList<E> newCopyOnWriteArrayListIfNull(@Nullable Collection<E> collection) {
@@ -2020,13 +2022,14 @@ public abstract class CollectionPlainWraps {
     }
 
     /**
-     * Returns a HashSet containing the given collection elements.
+     * Returns a HashSet containing the given collection elements, or an empty one when the source is null
      *
-     * The original set is reused when it is already a HashSet.
+     * The source is returned as is when it is already a HashSet, otherwise its elements are copied into a new HashSet.
+     * Mutating the result also mutates the source in the first case, use {@link #newHashSetWithin(Collection)} for an independent copy.
      *
-     * @param collection The source collection
+     * @param collection The source collection, may be null
      *
-     * @return a HashSet containing the elements
+     * @return a HashSet containing the elements, never null
      */
     @Nonnull
     public static <E> HashSet<E> newHashSetIfNull(@Nullable Collection<E> collection) {
@@ -2147,13 +2150,14 @@ public abstract class CollectionPlainWraps {
     }
 
     /**
-     * Returns a LinkedHashSet containing the given collection elements.
+     * Returns a LinkedHashSet containing the given collection elements, or an empty one when the source is null
      *
-     * The original set is reused when it is already a LinkedHashSet.
+     * The source is returned as is when it is already a LinkedHashSet, otherwise its elements are copied into a new one.
+     * Mutating the result also mutates the source in the first case, use {@link #newLinkedHashSetWithin(Collection)} for an independent copy.
      *
-     * @param collection The source collection
+     * @param collection The source collection, may be null
      *
-     * @return a LinkedHashSet containing the elements
+     * @return a LinkedHashSet containing the elements, never null
      */
     @Nonnull
     public static <E> LinkedHashSet<E> newLinkedHashSetIfNull(@Nullable Collection<E> collection) {
@@ -2274,13 +2278,14 @@ public abstract class CollectionPlainWraps {
     }
 
     /**
-     * Returns a LinkedList containing the given collection elements.
+     * Returns a LinkedList containing the given collection elements, or an empty one when the source is null
      *
-     * The original list is reused when it is already a LinkedList.
+     * The source is returned as is when it is already a LinkedList, otherwise its elements are copied into a new one.
+     * Mutating the result also mutates the source in the first case, use {@link #newLinkedListWithin(Collection)} for an independent copy.
      *
-     * @param collection The source collection
+     * @param collection The source collection, may be null
      *
-     * @return a LinkedList containing the elements
+     * @return a LinkedList containing the elements, never null
      */
     @Nonnull
     public static <E> LinkedList<E> newLinkedListIfNull(@Nullable Collection<E> collection) {
