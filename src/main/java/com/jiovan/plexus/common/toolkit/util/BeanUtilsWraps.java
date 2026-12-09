@@ -21,6 +21,8 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Properties;
@@ -36,6 +38,16 @@ import org.apache.commons.beanutils2.FluentPropertyBeanIntrospector;
 import org.apache.commons.beanutils2.PropertyUtils;
 import org.apache.commons.beanutils2.PropertyUtilsBean;
 import org.apache.commons.beanutils2.converters.ArrayConverter;
+import org.apache.commons.beanutils2.converters.BigDecimalConverter;
+import org.apache.commons.beanutils2.converters.BigIntegerConverter;
+import org.apache.commons.beanutils2.converters.BooleanConverter;
+import org.apache.commons.beanutils2.converters.ByteConverter;
+import org.apache.commons.beanutils2.converters.CharacterConverter;
+import org.apache.commons.beanutils2.converters.DoubleConverter;
+import org.apache.commons.beanutils2.converters.FloatConverter;
+import org.apache.commons.beanutils2.converters.IntegerConverter;
+import org.apache.commons.beanutils2.converters.LongConverter;
+import org.apache.commons.beanutils2.converters.ShortConverter;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import com.jiovan.plexus.common.toolkit.annotation.BeanCopyIgnore;
@@ -68,22 +80,8 @@ public abstract class BeanUtilsWraps {
     public static final BeanUtilsBean BEAN_UTILS_INSTANCE = new BeanUtilsBean();
 
     static {
-        initPropertyIntrospectors(BEAN_UTILS_INSTANCE);
-    }
-
-    /**
-     * Registers the fluent property bean introspector.
-     *
-     * The introspector is registered on the given BeanUtilsBean, or globally when no bean is provided.
-     *
-     * @param bean The BeanUtilsBean instance, or null for the global instance
-     */
-    public static void initPropertyIntrospectors(@Nullable BeanUtilsBean bean) {
-        if (bean == null) {
-            PropertyUtils.addBeanIntrospector(new FluentPropertyBeanIntrospector());
-        } else {
-            bean.getPropertyUtils().addBeanIntrospector(new FluentPropertyBeanIntrospector());
-        }
+        registerFluentIntrospector(BEAN_UTILS_INSTANCE);
+        registerNullSafeConverters(BEAN_UTILS_INSTANCE);
     }
 
     /**
@@ -1161,6 +1159,42 @@ public abstract class BeanUtilsWraps {
         } else {
             bean.getConvertUtils().register(converter, clazz);
         }
+    }
+
+    /**
+     * Registers the fluent property bean introspector.
+     *
+     * The introspector is registered on the given BeanUtilsBean, or globally when no bean is provided.
+     *
+     * @param bean The BeanUtilsBean instance, or null for the global instance
+     */
+    public static void registerFluentIntrospector(@Nullable BeanUtilsBean bean) {
+        if (bean == null) {
+            PropertyUtils.addBeanIntrospector(new FluentPropertyBeanIntrospector());
+        } else {
+            bean.getPropertyUtils().addBeanIntrospector(new FluentPropertyBeanIntrospector());
+        }
+    }
+
+    /**
+     * Registers converters for wrapper types that preserve {@code null} values.
+     *
+     * Commons BeanUtils registers wrapper converters with zero/false as the default value,
+     * which turns a {@code null} source value into {@code 0}, {@code false}, etc.
+     *
+     * @param bean The BeanUtilsBean instance, or null for the global instance
+     */
+    public static void registerNullSafeConverters(@Nullable BeanUtilsBean bean) {
+        registerClassConverter(Boolean.class, new BooleanConverter(null), bean);
+        registerClassConverter(Byte.class, new ByteConverter(null), bean);
+        registerClassConverter(Character.class, new CharacterConverter(null), bean);
+        registerClassConverter(Double.class, new DoubleConverter(null), bean);
+        registerClassConverter(Float.class, new FloatConverter(null), bean);
+        registerClassConverter(Integer.class, new IntegerConverter(null), bean);
+        registerClassConverter(Long.class, new LongConverter(null), bean);
+        registerClassConverter(Short.class, new ShortConverter(null), bean);
+        registerClassConverter(BigDecimal.class, new BigDecimalConverter(null), bean);
+        registerClassConverter(BigInteger.class, new BigIntegerConverter(null), bean);
     }
 
     /**
