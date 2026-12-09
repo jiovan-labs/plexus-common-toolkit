@@ -1098,11 +1098,56 @@ public abstract class BeanUtilsWraps {
             return false;
         }
         try {
-            BEAN_UTILS_INSTANCE.setProperty(bean, property, value);
+            String prop = resolvePropertyName(bean, property);
+            BEAN_UTILS_INSTANCE.setProperty(bean, prop, value);
             return true;
         } catch (Exception ex) {
-            throw new BeanInvocationException(String.format("Could not set property '%s' value of bean '%s'", property, bean.getClass().getName()));
+            throw new BeanInvocationException(String.format("Could not set property '%s' value of bean '%s'", property, bean.getClass().getName()), ex);
         }
+    }
+
+    /**
+     * Resolves the bean property name matching the given spelling
+     *
+     * <p>The exact name is tried first. If it is not a property of the bean, the case of the first character is flipped
+     * once, covering spellings such as {@code uRL} for {@code URL} and vice versa. When neither matches, the original
+     * spelling is returned.</p>
+     *
+     * <p>Only the first character is changed. No snake_case or kebab-case conversion is performed.</p>
+     *
+     * @param bean The bean instance to inspect, may be null
+     * @param property The property name to resolve, may be null or blank
+     *
+     * @return the resolved property name, or the original spelling when no property descriptor matches,
+     * or {@code null} when the bean or property is absent
+     *
+     * @throws ReflectiveOperationException if the bean cannot be introspected
+     */
+    @Nullable
+    public static String resolvePropertyName(@Nullable Object bean, @Nullable String property) throws ReflectiveOperationException {
+        if (bean == null || StringUtils.isBlank(property)) {
+            return null;
+        }
+        PropertyUtilsBean alias = BEAN_UTILS_INSTANCE.getPropertyUtils();
+        if (alias.getPropertyDescriptor(bean, property) != null) {
+            return property;
+        }
+        if (property.length() >= 2) {
+            char first = property.charAt(0);
+            char second = property.charAt(1);
+            if (Character.isLowerCase(first) && Character.isUpperCase(second)) {
+                String candidate = Character.toUpperCase(first) + property.substring(1);
+                if (alias.getPropertyDescriptor(bean, candidate) != null) {
+                    return candidate;
+                }
+            } else if (Character.isUpperCase(first) && Character.isUpperCase(second)) {
+                String candidate = Character.toLowerCase(first) + property.substring(1);
+                if (alias.getPropertyDescriptor(bean, candidate) != null) {
+                    return candidate;
+                }
+            }
+        }
+        return property;
     }
 
     /**
