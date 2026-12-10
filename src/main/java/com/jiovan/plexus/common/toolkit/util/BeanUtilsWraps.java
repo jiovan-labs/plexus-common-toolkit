@@ -1085,28 +1085,6 @@ public abstract class BeanUtilsWraps {
     }
 
     /**
-     * Sets the property naming {@code property} of the given {@code bean} object, with value {@code value}
-     *
-     * @see org.apache.commons.beanutils2.BeanUtils#setProperty
-     * @see "org.springframework.beans.BeanUtils#copyProperties"
-     *
-     * @see "https://stackoverflow.com/questions/22743765/beanutils-not-works-for-chain-setter"
-     * @see "https://blog.csdn.net/u014074757/article/details/106273150/"
-     */
-    public static boolean setProperty(@Nullable Object bean, @Nullable String property, @Nullable Object value) throws BeanInvocationException {
-        if (bean == null || StringUtils.isBlank(property)) {
-            return false;
-        }
-        try {
-            String prop = resolvePropertyName(bean, property);
-            BEAN_UTILS_INSTANCE.setProperty(bean, prop, value);
-            return true;
-        } catch (Exception ex) {
-            throw new BeanInvocationException(String.format("Could not set property '%s' value of bean '%s'", property, bean.getClass().getName()), ex);
-        }
-    }
-
-    /**
      * Resolves the bean property name matching the given spelling
      *
      * <p>The exact name is tried first. If it is not a property of the bean, the case of the first character is flipped
@@ -1148,25 +1126,6 @@ public abstract class BeanUtilsWraps {
             }
         }
         return property;
-    }
-
-    /**
-     * Sets a bean property without throwing exceptions.
-     *
-     * Any exception raised while setting the property is ignored.
-     *
-     * @param bean The bean instance
-     * @param property The property name
-     * @param value The property value
-     *
-     * @return true when the property was set; false otherwise
-     */
-    public static boolean setPropertyQuietly(@Nullable Object bean, @Nullable String property, @Nullable Object value) {
-        try {
-            return setProperty(bean, property, value);
-        } catch (Exception ignored) {
-        }
-        return false;
     }
 
     /**
@@ -1255,5 +1214,46 @@ public abstract class BeanUtilsWraps {
         registerClassConverter(java.time.LocalDate.class, new LocalDateConverter(), bean);
         registerClassConverter(java.time.LocalDateTime.class, new LocalDateTimeConverter(), bean);
         registerClassConverter(java.time.LocalTime.class, new LocalTimeConverter(), bean);
+    }
+
+    /**
+     * Sets the property naming {@code property} of the given {@code bean} object, with value {@code value}
+     *
+     * @see org.apache.commons.beanutils2.BeanUtils#setProperty
+     * @see "org.springframework.beans.BeanUtils#copyProperties"
+     *
+     * @see "https://stackoverflow.com/questions/22743765/beanutils-not-works-for-chain-setter"
+     * @see "https://blog.csdn.net/u014074757/article/details/106273150/"
+     */
+    public static boolean setProperty(@Nullable Object bean, @Nullable String property, @Nullable Object value) throws BeanInvocationException {
+        if (bean == null || StringUtils.isBlank(property)) {
+            return false;
+        }
+        try {
+            String prop = resolvePropertyName(bean, property);
+            BEAN_UTILS_INSTANCE.setProperty(bean, prop, value);
+            return true;
+        } catch (Exception ex) {
+            throw new BeanInvocationException(String.format("Could not set property '%s' value of bean '%s'", property, bean.getClass().getName()), ex);
+        }
+    }
+
+    /**
+     * Sets a bean property without throwing exceptions.
+     *
+     * Any exception raised while setting the property is ignored.
+     *
+     * @param bean The bean instance
+     * @param property The property name
+     * @param value The property value
+     *
+     * @return true when the property was set; false otherwise
+     */
+    public static boolean setPropertyQuietly(@Nullable Object bean, @Nullable String property, @Nullable Object value) {
+        try {
+            return setProperty(bean, property, value);
+        } catch (Exception ignored) {
+        }
+        return false;
     }
 }
