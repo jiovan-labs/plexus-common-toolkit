@@ -82,9 +82,8 @@ public abstract class MapPlainWraps {
      *
      * @return {@code true} when all maps are empty; {@code false} otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable Map<?, ?>... maps) {
-        return ArrayUtils.isEmpty(maps) || Arrays.stream(maps).allMatch(MapPlainWraps::isEmpty);
+        return ArrayUtilsWraps.isEmpty(maps) || Arrays.stream(maps).allMatch(MapPlainWraps::isEmpty);
     }
 
     /**
@@ -94,9 +93,8 @@ public abstract class MapPlainWraps {
      *
      * @return {@code true} when all maps contain entries; {@code false} otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allNotEmpty(@Nullable Map<?, ?>... maps) {
-        return ArrayUtils.isNotEmpty(maps) && Arrays.stream(maps).noneMatch(MapPlainWraps::isEmpty);
+        return ArrayUtilsWraps.isNotEmpty(maps) && Arrays.stream(maps).noneMatch(MapPlainWraps::isEmpty);
     }
 
     /**
@@ -1359,7 +1357,7 @@ public abstract class MapPlainWraps {
             return defaultValue;
         }
         Object[] result = ObjectUtilsWraps.castAsArray(map.get(key));
-        return ArrayUtils.isEmpty(result) ? defaultValue : result;
+        return ArrayUtilsWraps.isEmpty(result) ? defaultValue : result;
     }
 
     /**
@@ -1745,9 +1743,8 @@ public abstract class MapPlainWraps {
      */
     @Nullable
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <K> Set<K> getUniqueKeySet(@Nullable Map<? extends K, ?>... maps) {
-        if (ArrayUtils.isEmpty(maps)) {
+        if (ArrayUtilsWraps.isEmpty(maps)) {
             return null;
         }
         Set<K> result = new LinkedHashSet<>();

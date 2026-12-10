@@ -16,6 +16,7 @@
 
 package com.jiovan.plexus.common.toolkit.util;
 
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -26,7 +27,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import jakarta.annotation.Nonnull;
-import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.SystemUtils;
 import com.jiovan.plexus.common.toolkit.constant.CharVariantConst;
@@ -223,14 +223,14 @@ public abstract class OshiDetectWraps {
      * Read MAC addresses from host-mapped {@code /sys/class/net}
      */
     @Nonnull
-    @SuppressWarnings({"DataFlowIssue", "DuplicatedCode"})
+    @SuppressWarnings("DuplicatedCode")
     private static List<String> detectMacAddressesFromHost() {
         File netDir = new File(HOST_SYS_NET_DIR);
         if (!netDir.exists() || !netDir.isDirectory()) {
             return Collections.emptyList();
         }
         File[] interfaceDirs = netDir.listFiles(File::isDirectory);
-        if (ArrayUtils.isEmpty(interfaceDirs)) {
+        if (ArrayUtilsWraps.isEmpty(interfaceDirs)) {
             return Collections.emptyList();
         }
         List<String> macAddresses = new ArrayList<>();
@@ -312,14 +312,14 @@ public abstract class OshiDetectWraps {
      * Read disk serials from host-mapped {@code /sys/block/<dev>/device/serial}
      */
     @Nonnull
-    @SuppressWarnings({"DataFlowIssue", "DuplicatedCode"})
+    @SuppressWarnings("DuplicatedCode")
     private static List<String> detectDiskSerialsFromHost() {
         File blockDir = new File(HOST_SYS_BLOCK_DIR);
         if (!blockDir.exists() || !blockDir.isDirectory()) {
             return Collections.emptyList();
         }
         File[] deviceDirs = blockDir.listFiles(File::isDirectory);
-        if (ArrayUtils.isEmpty(deviceDirs)) {
+        if (ArrayUtilsWraps.isEmpty(deviceDirs)) {
             return Collections.emptyList();
         }
         List<String> serials = new ArrayList<>();

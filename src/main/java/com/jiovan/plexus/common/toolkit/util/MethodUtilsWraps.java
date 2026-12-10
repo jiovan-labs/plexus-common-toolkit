@@ -64,13 +64,12 @@ public abstract class MethodUtilsWraps {
      * @param action The action to perform
      * @param filter The predicate used to filter results
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void doWithDeclaredMethods(@Nullable Class<?> clazz, @Nullable Consumer<Method> action, @Nullable Predicate<Method> filter) {
         if (ObjectUtils.anyNull(clazz, action) || clazz == Object.class) {
             return;
         }
         Method[] methods = clazz.getDeclaredMethods();
-        if (ArrayUtils.isEmpty(methods)) {
+        if (ArrayUtilsWraps.isEmpty(methods)) {
             return;
         }
         for (Method method : methods) {

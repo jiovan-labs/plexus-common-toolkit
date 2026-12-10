@@ -1204,9 +1204,8 @@ public abstract class StringUtilsWraps {
      * @see org.apache.commons.io.IOUtils#toString(byte[], java.lang.String)
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static String encodeToString(@Nullable byte[] bytes, @Nullable CharSequence charset) {
-        if (ArrayUtils.isEmpty(bytes) || CharsetPlainWraps.isNotSupported(charset)) {
+        if (ArrayUtilsWraps.isEmpty(bytes) || CharsetPlainWraps.isNotSupported(charset)) {
             return null;
         }
         return StringUtils.toEncodedString(bytes, Charset.forName(charset.toString()));
@@ -1220,9 +1219,8 @@ public abstract class StringUtilsWraps {
      * @return the result, or null when it is unavailable
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static String encodeToStringWithAscii(@Nullable byte[] bytes) {
-        return ArrayUtils.isEmpty(bytes) ? null : StringUtils.toEncodedString(bytes, StandardCharsets.US_ASCII);
+        return ArrayUtilsWraps.isEmpty(bytes) ? null : StringUtils.toEncodedString(bytes, StandardCharsets.US_ASCII);
     }
 
     /**
@@ -1233,9 +1231,8 @@ public abstract class StringUtilsWraps {
      * @return the result, or null when it is unavailable
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static String encodeToStringWithUtf8(@Nullable byte[] bytes) {
-        return ArrayUtils.isEmpty(bytes) ? null : StringUtils.toEncodedString(bytes, StandardCharsets.UTF_8);
+        return ArrayUtilsWraps.isEmpty(bytes) ? null : StringUtils.toEncodedString(bytes, StandardCharsets.UTF_8);
     }
 
     /**
@@ -3906,7 +3903,7 @@ public abstract class StringUtilsWraps {
      * @return the result, or null when it is unavailable
      */
     public static String replaceAll(@Nullable String text, char replacement, char... searches) {
-        if (StringUtils.isEmpty(text) || ArrayUtils.isEmpty(searches)) {
+        if (StringUtils.isEmpty(text) || ArrayUtilsWraps.isEmpty(searches)) {
             return text;
         }
         String result = text;
@@ -3978,7 +3975,7 @@ public abstract class StringUtilsWraps {
      * @return the result, or null when it is unavailable
      */
     public static String replaceAllIgnoreCase(@Nullable String text, char replacement, char... searches) {
-        if (StringUtils.isEmpty(text) || ArrayUtils.isEmpty(searches)) {
+        if (StringUtils.isEmpty(text) || ArrayUtilsWraps.isEmpty(searches)) {
             return text;
         }
         String result = text;
@@ -4228,7 +4225,7 @@ public abstract class StringUtilsWraps {
             return null;
         }
         String[] result = StringUtils.split(text, CharSequenceWraps.toStringIgnoreNull(delimiter), max);
-        if (ArrayUtils.isEmpty(result)) {
+        if (ArrayUtilsWraps.isEmpty(result)) {
             return null;
         }
         return trim ? trimStringArray(result) : result;

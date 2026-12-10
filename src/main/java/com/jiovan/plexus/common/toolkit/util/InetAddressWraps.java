@@ -50,9 +50,8 @@ public abstract class InetAddressWraps {
      * @return the first displayable address, or null if none found
      */
     @Nullable
-    @SuppressWarnings("DataFlowIssue")
     public static String findDisplayableAddress(@Nullable String[] addresses) {
-        if (ArrayUtils.isEmpty(addresses)) {
+        if (ArrayUtilsWraps.isEmpty(addresses)) {
             return null;
         }
         for (String address : addresses) {
@@ -89,9 +88,8 @@ public abstract class InetAddressWraps {
      * @return the InetAddress object, or null if address is invalid
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static InetAddress getInetAddressByHost(@Nullable String host, @Nullable byte[] address) {
-        if (ArrayUtils.isEmpty(address)) {
+        if (ArrayUtilsWraps.isEmpty(address)) {
             return null;
         }
         try {
@@ -214,7 +212,7 @@ public abstract class InetAddressWraps {
                     continue;
                 }
                 byte[] address = interfacing.getHardwareAddress();
-                if (ArrayUtils.isEmpty(address)) {
+                if (ArrayUtilsWraps.isEmpty(address)) {
                     continue;
                 }
                 StringBuilder builder = new StringBuilder();

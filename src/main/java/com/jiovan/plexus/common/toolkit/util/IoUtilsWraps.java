@@ -36,7 +36,6 @@ import java.util.List;
 import jakarta.annotation.Nullable;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.io.function.IOConsumer;
-import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 
@@ -72,7 +71,7 @@ public abstract class IoUtilsWraps {
      * @param closeables The closeables to close
      */
     public static void close(@Nullable Closeable... closeables) {
-        if (ArrayUtils.isEmpty(closeables)) {
+        if (ArrayUtilsWraps.isEmpty(closeables)) {
             return;
         }
         try {
@@ -1197,9 +1196,8 @@ public abstract class IoUtilsWraps {
      * @return the source content as a string, or null when it cannot be read
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static String toString(@Nullable byte[] source, @Nullable Charset charset) {
-        if (ArrayUtils.isEmpty(source)) {
+        if (ArrayUtilsWraps.isEmpty(source)) {
             return null;
         }
         try {
@@ -1218,9 +1216,8 @@ public abstract class IoUtilsWraps {
      * @return the source content as a string, or null when it cannot be read
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static String toString(@Nullable byte[] source, @Nullable String charset) {
-        if (ArrayUtils.isEmpty(source)) {
+        if (ArrayUtilsWraps.isEmpty(source)) {
             return null;
         }
         try {
@@ -1376,7 +1373,7 @@ public abstract class IoUtilsWraps {
      * @param target The target
      */
     public static void write(@Nullable byte[] data, @Nullable OutputStream target) {
-        if (ArrayUtils.isEmpty(data) || target == null) {
+        if (ArrayUtilsWraps.isEmpty(data) || target == null) {
             return;
         }
         try {
@@ -1393,7 +1390,7 @@ public abstract class IoUtilsWraps {
      * @param charset The charset
      */
     public static void write(@Nullable byte[] data, @Nullable Writer target, @Nullable Charset charset) {
-        if (ArrayUtils.isEmpty(data) || target == null) {
+        if (ArrayUtilsWraps.isEmpty(data) || target == null) {
             return;
         }
         try {
@@ -1410,7 +1407,7 @@ public abstract class IoUtilsWraps {
      * @param charset The charset
      */
     public static void write(@Nullable byte[] data, @Nullable Writer target, @Nullable String charset) {
-        if (ArrayUtils.isEmpty(data) || target == null) {
+        if (ArrayUtilsWraps.isEmpty(data) || target == null) {
             return;
         }
         try {
@@ -1427,7 +1424,7 @@ public abstract class IoUtilsWraps {
      * @param charset The charset
      */
     public static void write(@Nullable char[] data, @Nullable OutputStream target, @Nullable Charset charset) {
-        if (ArrayUtils.isEmpty(data) || target == null) {
+        if (ArrayUtilsWraps.isEmpty(data) || target == null) {
             return;
         }
         try {
@@ -1444,7 +1441,7 @@ public abstract class IoUtilsWraps {
      * @param charset The charset
      */
     public static void write(@Nullable char[] data, @Nullable OutputStream target, @Nullable String charset) {
-        if (ArrayUtils.isEmpty(data) || target == null) {
+        if (ArrayUtilsWraps.isEmpty(data) || target == null) {
             return;
         }
         try {
@@ -1460,7 +1457,7 @@ public abstract class IoUtilsWraps {
      * @param target The target
      */
     public static void write(@Nullable char[] data, @Nullable Writer target) {
-        if (ArrayUtils.isEmpty(data) || target == null) {
+        if (ArrayUtilsWraps.isEmpty(data) || target == null) {
             return;
         }
         try {
@@ -1576,7 +1573,7 @@ public abstract class IoUtilsWraps {
      * @param target The target
      */
     public static void writeChunked(@Nullable byte[] data, @Nullable OutputStream target) {
-        if (ArrayUtils.isEmpty(data) || target == null) {
+        if (ArrayUtilsWraps.isEmpty(data) || target == null) {
             return;
         }
         try {
@@ -1592,7 +1589,7 @@ public abstract class IoUtilsWraps {
      * @param target The target
      */
     public static void writeChunked(@Nullable char[] data, @Nullable Writer target) {
-        if (ArrayUtils.isEmpty(data) || target == null) {
+        if (ArrayUtilsWraps.isEmpty(data) || target == null) {
             return;
         }
         try {

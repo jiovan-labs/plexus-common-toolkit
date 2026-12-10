@@ -64,13 +64,12 @@ public abstract class FieldUtilsWraps {
      * @param action The action to perform
      * @param filter The predicate used to filter results
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void doWithDeclaredFields(@Nullable Class<?> clazz, @Nullable Consumer<Field> action, @Nullable Predicate<Field> filter) {
         if (ObjectUtils.anyNull(clazz, action)) {
             return;
         }
         Field[] fields = clazz.getDeclaredFields();
-        if (ArrayUtils.isEmpty(fields)) {
+        if (ArrayUtilsWraps.isEmpty(fields)) {
             return;
         }
         for (Field field : fields) {

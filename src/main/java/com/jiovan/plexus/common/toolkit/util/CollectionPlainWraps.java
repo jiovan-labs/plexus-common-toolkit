@@ -208,9 +208,8 @@ public abstract class CollectionPlainWraps {
      * @return {@code true} if the collection was changed, {@code false} otherwise
      */
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> boolean addAllIf(@Nullable Collection<? super E> target, @Nullable BiPredicate<Collection<? super E>, E> filter, @Nullable E... sources) {
-        if (target == null || ArrayUtils.isEmpty(sources)) {
+        if (target == null || ArrayUtilsWraps.isEmpty(sources)) {
             return false;
         }
         boolean changed = false;
@@ -230,9 +229,8 @@ public abstract class CollectionPlainWraps {
      * @return {@code true} if the collection was changed, {@code false} otherwise
      */
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> boolean addAllIf(@Nullable Collection<? super E> target, @Nullable BiPredicate<Collection<? super E>, E> filter, @Nullable E[]... sources) {
-        if (target == null || ArrayUtils.isEmpty(sources)) {
+        if (target == null || ArrayUtilsWraps.isEmpty(sources)) {
             return false;
         }
         boolean changed = false;
@@ -272,9 +270,9 @@ public abstract class CollectionPlainWraps {
      *
      * @return {@code true} if the collection was changed, {@code false} otherwise
      */
-    @SuppressWarnings({"unchecked", "DataFlowIssue", "RedundantSuppression"})
+    @SuppressWarnings("unchecked")
     public static <E> boolean addAllIf(@Nullable Collection<E> target, @Nullable BiPredicate<Collection<? super E>, E> filter, @Nullable Iterable<? extends E>... sources) {
-        if (target == null || ArrayUtils.isEmpty(sources)) {
+        if (target == null || ArrayUtilsWraps.isEmpty(sources)) {
             return false;
         }
         boolean changed = false;
@@ -320,9 +318,8 @@ public abstract class CollectionPlainWraps {
      * @return {@code true} if the collections was changed, {@code false} otherwise
      */
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> boolean addAllIf(@Nullable Collection<E> target, @Nullable BiPredicate<Collection<? super E>, E> filter, @Nullable Iterator<? extends E>... sources) {
-        if (target == null || ArrayUtils.isEmpty(sources)) {
+        if (target == null || ArrayUtilsWraps.isEmpty(sources)) {
             return false;
         }
         boolean changed = false;
@@ -368,7 +365,7 @@ public abstract class CollectionPlainWraps {
      */
     @SafeVarargs
     public static <E> boolean addAllIf(@Nullable Collection<E> target, @Nullable BiPredicate<Collection<? super E>, E> filter, Enumeration<? extends E>... sources) {
-        if (target == null || ArrayUtils.isEmpty(sources)) {
+        if (target == null || ArrayUtilsWraps.isEmpty(sources)) {
             return false;
         }
         boolean changed = false;
@@ -889,9 +886,8 @@ public abstract class CollectionPlainWraps {
      *
      * @return true when all collections are empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable Collection<?>... collections) {
-        return ArrayUtils.isEmpty(collections) || Arrays.stream(collections).allMatch(CollectionPlainWraps::allEmpty);
+        return ArrayUtilsWraps.isEmpty(collections) || Arrays.stream(collections).allMatch(CollectionPlainWraps::allEmpty);
     }
 
     /**
@@ -983,9 +979,8 @@ public abstract class CollectionPlainWraps {
      *
      * @return true when any collection is empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable Collection<?>... collections) {
-        return ArrayUtils.isEmpty(collections) || Arrays.stream(collections).anyMatch(CollectionPlainWraps::isEmpty);
+        return ArrayUtilsWraps.isEmpty(collections) || Arrays.stream(collections).anyMatch(CollectionPlainWraps::isEmpty);
     }
 
     /**
@@ -2436,9 +2431,8 @@ public abstract class CollectionPlainWraps {
      *
      * @return the greatest collection size, or zero when no collections are provided
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static int maxSize(@Nullable Collection<?>... collections) {
-        return ArrayUtils.isEmpty(collections) ? 0 : Arrays.stream(collections).mapToInt(CollectionPlainWraps::size).max().orElse(0);
+        return ArrayUtilsWraps.isEmpty(collections) ? 0 : Arrays.stream(collections).mapToInt(CollectionPlainWraps::size).max().orElse(0);
     }
 
     /**
@@ -2448,9 +2442,8 @@ public abstract class CollectionPlainWraps {
      *
      * @return the combined size of all collections
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static int sumSize(@Nullable Collection<?>... collections) {
-        return ArrayUtils.isEmpty(collections) ? 0 : Arrays.stream(collections).mapToInt(CollectionPlainWraps::size).sum();
+        return ArrayUtilsWraps.isEmpty(collections) ? 0 : Arrays.stream(collections).mapToInt(CollectionPlainWraps::size).sum();
     }
 
     /**

@@ -62,9 +62,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if all arrays are empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable boolean[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -76,9 +75,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if all arrays are empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable byte[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -90,9 +88,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if all arrays are empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable char[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -104,9 +101,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if all arrays are empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable double[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -120,7 +116,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable float[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -132,9 +128,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if all arrays are empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable int[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -146,9 +141,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if all arrays are empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable long[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -160,9 +154,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if all arrays are empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean allEmpty(@Nullable short[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -175,9 +168,8 @@ public abstract class ArrayUtilsWraps {
      * @return true if all arrays are empty; false otherwise
      */
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> boolean allEmpty(@Nullable E[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).allMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -189,9 +181,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if any array is empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable boolean[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -203,9 +194,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if any array is empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable byte[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -219,7 +209,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable char[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -231,9 +221,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if any array is empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable double[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -245,9 +234,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if any array is empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable float[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -259,9 +247,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if any array is empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable int[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -273,9 +260,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if any array is empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable long[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -287,9 +273,8 @@ public abstract class ArrayUtilsWraps {
      *
      * @return true if any array is empty; false otherwise
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean anyEmpty(@Nullable short[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -302,9 +287,8 @@ public abstract class ArrayUtilsWraps {
      * @return true if any array is empty; false otherwise
      */
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> boolean anyEmpty(@Nullable E[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtils::isEmpty);
+        return isEmpty(arrays) || Arrays.stream(arrays).anyMatch(ArrayUtilsWraps::isEmpty);
     }
 
     /**
@@ -334,9 +318,8 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> List<E> asList(boolean modifiable, @Nullable E... items) {
-        if (ArrayUtils.isEmpty(items)) {
+        if (isEmpty(items)) {
             return null;
         }
         List<E> result = Arrays.asList(items);
@@ -370,9 +353,8 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> Set<E> asSet(boolean modifiable, @Nullable E... items) {
-        if (ArrayUtils.isEmpty(items)) {
+        if (isEmpty(items)) {
             return null;
         }
         Set<E> result = new LinkedHashSet<>(Arrays.asList(items));
@@ -392,12 +374,12 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings("unchecked")
     public static <E> E[] castAs(@Nullable Object[] sources, @Nullable Class<E> expectType) {
-        if (ArrayUtils.isEmpty(sources) || expectType == null || expectType == Void.class) {
+        if (isEmpty(sources) || expectType == null || expectType == Void.class) {
             return null;
         }
         E[] result = (E[]) Array.newInstance(expectType, ArrayUtils.getLength(sources));
         forEachIndexed(sources, (index, source) -> result[index] = ObjectUtilsWraps.castAs(source, expectType));
-        return ArrayUtils.isEmpty(result) ? null : result;
+        return isEmpty(result) ? null : result;
     }
 
     /**
@@ -483,7 +465,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEach(@Nullable boolean[] array, @Nullable Consumer<Boolean> action, @Nullable Predicate<Boolean> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (boolean item : array) {
@@ -516,7 +498,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEach(@Nullable byte[] array, @Nullable Consumer<Byte> action, @Nullable Predicate<Byte> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (byte item : array) {
@@ -549,7 +531,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEach(@Nullable char[] array, @Nullable Consumer<Character> action, @Nullable Predicate<Character> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (char item : array) {
@@ -582,7 +564,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEach(@Nullable double[] array, @Nullable Consumer<Double> action, @Nullable Predicate<Double> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (double item : array) {
@@ -615,7 +597,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEach(@Nullable float[] array, @Nullable Consumer<Float> action, @Nullable Predicate<Float> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (float item : array) {
@@ -648,7 +630,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEach(@Nullable int[] array, @Nullable Consumer<Integer> action, @Nullable Predicate<Integer> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (int item : array) {
@@ -681,7 +663,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEach(@Nullable long[] array, @Nullable Consumer<Long> action, @Nullable Predicate<Long> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (long item : array) {
@@ -714,7 +696,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEach(@Nullable short[] array, @Nullable Consumer<Short> action, @Nullable Predicate<Short> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (short item : array) {
@@ -747,7 +729,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void forEach(@Nullable E[] array, @Nullable Consumer<? super E> action, @Nullable Predicate<? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (E item : array) {
@@ -780,7 +762,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachBreakable(@Nullable boolean[] array, @Nullable Function<Boolean, Boolean> action, @Nullable Predicate<Boolean> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (boolean item : array) {
@@ -813,7 +795,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachBreakable(@Nullable byte[] array, @Nullable Function<Byte, Boolean> action, @Nullable Predicate<Byte> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (byte item : array) {
@@ -846,7 +828,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachBreakable(@Nullable char[] array, @Nullable Function<Character, Boolean> action, @Nullable Predicate<Character> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (char item : array) {
@@ -879,7 +861,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachBreakable(@Nullable double[] array, @Nullable Function<Double, Boolean> action, @Nullable Predicate<Double> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (double item : array) {
@@ -912,7 +894,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachBreakable(@Nullable float[] array, @Nullable Function<Float, Boolean> action, @Nullable Predicate<Float> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (float item : array) {
@@ -945,7 +927,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachBreakable(@Nullable int[] array, @Nullable Function<Integer, Boolean> action, @Nullable Predicate<Integer> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (int item : array) {
@@ -976,9 +958,8 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      * @param filter The predicate used to filter elements
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachBreakable(@Nullable long[] array, @Nullable Function<Long, Boolean> action, @Nullable Predicate<Long> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (long item : array) {
@@ -1011,7 +992,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachBreakable(@Nullable short[] array, @Nullable Function<Short, Boolean> action, @Nullable Predicate<Short> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (short item : array) {
@@ -1044,7 +1025,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void forEachBreakable(@Nullable E[] array, @Nullable Function<? super E, Boolean> action, @Nullable Predicate<? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         for (E item : array) {
@@ -1067,7 +1048,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Boolean forEachTailed(@Nullable boolean[] array, @Nullable Consumer<Boolean> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1090,7 +1071,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Byte forEachTailed(@Nullable byte[] array, @Nullable Consumer<Byte> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1113,7 +1094,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Character forEachTailed(@Nullable char[] array, @Nullable Consumer<Character> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1136,7 +1117,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Double forEachTailed(@Nullable double[] array, @Nullable Consumer<Double> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1159,7 +1140,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Float forEachTailed(@Nullable float[] array, @Nullable Consumer<Float> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1182,7 +1163,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Integer forEachTailed(@Nullable int[] array, @Nullable Consumer<Integer> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1205,7 +1186,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Long forEachTailed(@Nullable long[] array, @Nullable Consumer<Long> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1228,7 +1209,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Short forEachTailed(@Nullable short[] array, @Nullable Consumer<Short> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1251,7 +1232,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> E forEachTailed(@Nullable E[] array, @Nullable Consumer<? super E> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1284,7 +1265,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexed(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1319,7 +1300,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexed(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action, @Nullable BiPredicate<Integer, Byte> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1354,7 +1335,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexed(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1389,7 +1370,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexed(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action, @Nullable BiPredicate<Integer, Double> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1424,7 +1405,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexed(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action, @Nullable BiPredicate<Integer, Float> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1459,7 +1440,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexed(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action, @Nullable BiPredicate<Integer, Integer> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1494,7 +1475,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexed(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action, @Nullable BiPredicate<Integer, Long> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1529,7 +1510,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexed(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action, @Nullable BiPredicate<Integer, Short> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1558,7 +1539,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void forEachIndexed(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1593,7 +1574,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexedBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1628,7 +1609,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexedBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action, @Nullable BiPredicate<Integer, Byte> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1663,7 +1644,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexedBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action, @Nullable BiPredicate<Integer, Character> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1698,7 +1679,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexedBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action, @Nullable BiPredicate<Integer, Double> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1733,7 +1714,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexedBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action, @Nullable BiPredicate<Integer, Float> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1768,7 +1749,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexedBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action, @Nullable BiPredicate<Integer, Integer> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1803,7 +1784,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexedBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action, @Nullable BiPredicate<Integer, Long> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1838,7 +1819,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void forEachIndexedBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action, @Nullable BiPredicate<Integer, Short> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1873,7 +1854,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void forEachIndexedBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int index = 0;
@@ -1898,7 +1879,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Boolean forEachIndexedTailed(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1921,7 +1902,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Byte forEachIndexedTailed(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1944,7 +1925,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Character forEachIndexedTailed(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1967,7 +1948,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Double forEachIndexedTailed(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -1990,7 +1971,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Float forEachIndexedTailed(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -2013,7 +1994,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Integer forEachIndexedTailed(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -2036,7 +2017,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Long forEachIndexedTailed(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -2059,7 +2040,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Short forEachIndexedTailed(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -2082,7 +2063,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> E forEachIndexedTailed(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -2139,7 +2120,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static <E> E getFirst(@Nullable E[] array) {
-        return ArrayUtils.isEmpty(array) ? null : ArrayUtils.get(array, 0);
+        return isEmpty(array) ? null : ArrayUtils.get(array, 0);
     }
 
     /**
@@ -2152,7 +2133,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static <E> E getFirst(@Nullable E[] array, @Nullable E defaultValue) {
-        return ArrayUtils.isEmpty(array) ? null : ArrayUtils.get(array, 0, defaultValue);
+        return isEmpty(array) ? null : ArrayUtils.get(array, 0, defaultValue);
     }
 
     /**
@@ -2164,7 +2145,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static <E> E getLast(@Nullable E[] array) {
-        return ArrayUtils.isEmpty(array) ? null : ArrayUtils.get(array, ArrayUtils.getLength(array) - 1);
+        return isEmpty(array) ? null : ArrayUtils.get(array, ArrayUtils.getLength(array) - 1);
     }
 
     /**
@@ -2177,7 +2158,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static <E> E getLast(@Nullable E[] array, @Nullable E defaultValue) {
-        return ArrayUtils.isEmpty(array) ? null : ArrayUtils.get(array, ArrayUtils.getLength(array) - 1, defaultValue);
+        return isEmpty(array) ? null : ArrayUtils.get(array, ArrayUtils.getLength(array) - 1, defaultValue);
     }
 
     /**
@@ -2220,7 +2201,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static <E> List<Integer> getMatchedIndexesToList(@Nullable E[] array, @Nullable Predicate<? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || filter == null) {
+        if (isEmpty(array) || filter == null) {
             return null;
         }
         List<Integer> result = new ArrayList<>();
@@ -2233,6 +2214,204 @@ public abstract class ArrayUtilsWraps {
     }
 
     /**
+     * Tests whether an array of primitive booleans is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable boolean[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of primitive bytes is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable byte[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of primitive chars is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable char[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of primitive doubles is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable double[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of primitive floats is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable float[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of primitive ints is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable int[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of primitive longs is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable long[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of primitive shorts is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable short[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of Objects is empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is empty or {@code null}
+     */
+    public static boolean isEmpty(@Nullable Object[] array) {
+        return array == null || array.length == 0;
+    }
+
+    /**
+     * Tests whether an array of primitive booleans is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable boolean[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
+     * Tests whether an array of primitive bytes is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable byte[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
+     * Tests whether an array of primitive chars is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable char[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
+     * Tests whether an array of primitive doubles is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable double[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
+     * Tests whether an array of primitive floats is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable float[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
+     * Tests whether an array of primitive ints is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable int[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
+     * Tests whether an array of primitive longs is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable long[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
+     * Tests whether an array of primitive shorts is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable short[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
+     * Tests whether an array of Objects is not empty or {@code null}.
+     *
+     * @param array  the array to test
+     *
+     * @return {@code true} if the array is not empty or {@code null}
+     */
+    public static boolean isNotEmpty(@Nullable Object[] array) {
+        return !isEmpty(array);
+    }
+
+    /**
      * Runs an action depending on whether the array is empty.
      *
      * The absent action runs for an empty array; otherwise the present action runs.
@@ -2241,7 +2420,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static void ifEmpty(@Nullable boolean[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2255,7 +2434,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static void ifEmpty(@Nullable byte[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2269,7 +2448,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static void ifEmpty(@Nullable char[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2283,7 +2462,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static void ifEmpty(@Nullable double[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2297,7 +2476,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static void ifEmpty(@Nullable float[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2311,7 +2490,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static void ifEmpty(@Nullable int[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2325,7 +2504,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static void ifEmpty(@Nullable long[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2339,7 +2518,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static void ifEmpty(@Nullable short[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2353,7 +2532,7 @@ public abstract class ArrayUtilsWraps {
      * @param action The action to perform
      */
     public static <E> void ifEmpty(@Nullable E[] array, @Nullable Runnable action) {
-        if (ArrayUtils.isEmpty(array) && action != null) {
+        if (isEmpty(array) && action != null) {
             action.run();
         }
     }
@@ -2368,7 +2547,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static void ifEmptyOrElse(@Nullable boolean[] array, @Nullable Runnable absentAction, @Nullable Consumer<boolean[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2389,7 +2568,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static void ifEmptyOrElse(@Nullable byte[] array, @Nullable Runnable absentAction, @Nullable Consumer<byte[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2410,7 +2589,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static void ifEmptyOrElse(@Nullable char[] array, @Nullable Runnable absentAction, @Nullable Consumer<char[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2431,7 +2610,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static void ifEmptyOrElse(@Nullable double[] array, @Nullable Runnable absentAction, @Nullable Consumer<double[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2452,7 +2631,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static void ifEmptyOrElse(@Nullable float[] array, @Nullable Runnable absentAction, @Nullable Consumer<float[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2473,7 +2652,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static void ifEmptyOrElse(@Nullable int[] array, @Nullable Runnable absentAction, @Nullable Consumer<int[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2494,7 +2673,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static void ifEmptyOrElse(@Nullable long[] array, @Nullable Runnable absentAction, @Nullable Consumer<long[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2515,7 +2694,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static void ifEmptyOrElse(@Nullable short[] array, @Nullable Runnable absentAction, @Nullable Consumer<short[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2536,7 +2715,7 @@ public abstract class ArrayUtilsWraps {
      * @param presentAction The action to run when the array is not empty
      */
     public static <E> void ifEmptyOrElse(@Nullable E[] array, @Nullable Runnable absentAction, @Nullable Consumer<E[]> presentAction) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             if (absentAction != null) {
                 absentAction.run();
             }
@@ -2892,7 +3071,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> boolean isDistinct(@Nullable E[] array, boolean ignoreNull) {
-        if (ArrayUtils.isEmpty(array)) {
+        if (isEmpty(array)) {
             return false;
         }
         if (ignoreNull) {
@@ -3379,7 +3558,7 @@ public abstract class ArrayUtilsWraps {
     @SafeVarargs
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> int maxLength(@Nullable E[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) ? 0 : Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).max().orElse(0);
+        return isEmpty(arrays) ? 0 : Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).max().orElse(0);
     }
 
     /**
@@ -3392,7 +3571,7 @@ public abstract class ArrayUtilsWraps {
     @SafeVarargs
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> int sumLength(@Nullable E[]... arrays) {
-        return ArrayUtils.isEmpty(arrays) ? 0 : Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
+        return isEmpty(arrays) ? 0 : Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
     }
 
     /**
@@ -3448,7 +3627,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static boolean[] nullIfEmpty(@Nullable boolean[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3462,7 +3641,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static byte[] nullIfEmpty(@Nullable byte[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3476,7 +3655,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static char[] nullIfEmpty(@Nullable char[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3490,7 +3669,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static double[] nullIfEmpty(@Nullable double[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3504,7 +3683,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static float[] nullIfEmpty(@Nullable float[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3518,7 +3697,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static int[] nullIfEmpty(@Nullable int[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3532,7 +3711,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static long[] nullIfEmpty(@Nullable long[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3546,7 +3725,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static short[] nullIfEmpty(@Nullable short[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3560,7 +3739,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nullable
     public static <E> E[] nullIfEmpty(@Nullable E[] array) {
-        return ArrayUtils.isEmpty(array) ? null : array;
+        return isEmpty(array) ? null : array;
     }
 
     /**
@@ -3574,7 +3753,7 @@ public abstract class ArrayUtilsWraps {
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> E[] removeIf(@Nullable E[] array, @Nullable Predicate<? super E> filter) {
         int[] indexes = getMatchedIndexes(array, filter);
-        if (ArrayUtils.isEmpty(indexes)) {
+        if (isEmpty(indexes)) {
             return array;
         }
         return ArrayUtils.removeAll(array, indexes);
@@ -3603,7 +3782,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEach(@Nullable boolean[] array, @Nullable Consumer<Boolean> action, @Nullable Predicate<Boolean> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3637,7 +3816,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEach(@Nullable byte[] array, @Nullable Consumer<Byte> action, @Nullable Predicate<Byte> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3671,7 +3850,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEach(@Nullable char[] array, @Nullable Consumer<Character> action, @Nullable Predicate<Character> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3705,7 +3884,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEach(@Nullable double[] array, @Nullable Consumer<Double> action, @Nullable Predicate<Double> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3739,7 +3918,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEach(@Nullable float[] array, @Nullable Consumer<Float> action, @Nullable Predicate<Float> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3773,7 +3952,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEach(@Nullable int[] array, @Nullable Consumer<Integer> action, @Nullable Predicate<Integer> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3807,7 +3986,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEach(@Nullable long[] array, @Nullable Consumer<Long> action, @Nullable Predicate<Long> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3841,7 +4020,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEach(@Nullable short[] array, @Nullable Consumer<Short> action, @Nullable Predicate<Short> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3875,7 +4054,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void reverseForEach(@Nullable E[] array, @Nullable Consumer<? super E> action, @Nullable Predicate<? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3909,7 +4088,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachBreakable(@Nullable boolean[] array, @Nullable Function<Boolean, Boolean> action, @Nullable Predicate<Boolean> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3943,7 +4122,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachBreakable(@Nullable byte[] array, @Nullable Function<Byte, Boolean> action, @Nullable Predicate<Byte> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -3977,7 +4156,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachBreakable(@Nullable char[] array, @Nullable Function<Character, Boolean> action, @Nullable Predicate<Character> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4011,7 +4190,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachBreakable(@Nullable double[] array, @Nullable Function<Double, Boolean> action, @Nullable Predicate<Double> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4045,7 +4224,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachBreakable(@Nullable float[] array, @Nullable Function<Float, Boolean> action, @Nullable Predicate<Float> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4079,7 +4258,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachBreakable(@Nullable int[] array, @Nullable Function<Integer, Boolean> action, @Nullable Predicate<Integer> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4113,7 +4292,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachBreakable(@Nullable long[] array, @Nullable Function<Long, Boolean> action, @Nullable Predicate<Long> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4147,7 +4326,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachBreakable(@Nullable short[] array, @Nullable Function<Short, Boolean> action, @Nullable Predicate<Short> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4181,7 +4360,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void reverseForEachBreakable(@Nullable E[] array, @Nullable Function<? super E, Boolean> action, @Nullable Predicate<? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4205,7 +4384,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Boolean reverseForEachHeaded(@Nullable boolean[] array, @Nullable Consumer<Boolean> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4228,7 +4407,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Byte reverseForEachHeaded(@Nullable byte[] array, @Nullable Consumer<Byte> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4251,7 +4430,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Character reverseForEachHeaded(@Nullable char[] array, @Nullable Consumer<Character> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4274,7 +4453,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Double reverseForEachHeaded(@Nullable double[] array, @Nullable Consumer<Double> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4297,7 +4476,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Float reverseForEachHeaded(@Nullable float[] array, @Nullable Consumer<Float> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4320,7 +4499,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Integer reverseForEachHeaded(@Nullable int[] array, @Nullable Consumer<Integer> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4343,7 +4522,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Long reverseForEachHeaded(@Nullable long[] array, @Nullable Consumer<Long> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4366,7 +4545,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Short reverseForEachHeaded(@Nullable short[] array, @Nullable Consumer<Short> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4389,7 +4568,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> E reverseForEachHeaded(@Nullable E[] array, @Nullable Consumer<? super E> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -4422,7 +4601,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexed(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4456,7 +4635,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexed(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action, @Nullable BiPredicate<Integer, Byte> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4490,7 +4669,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexed(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action, @Nullable BiPredicate<Integer, Character> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4524,7 +4703,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexed(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action, @Nullable BiPredicate<Integer, Double> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4558,7 +4737,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexed(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action, @Nullable BiPredicate<Integer, Float> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4592,7 +4771,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexed(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action, @Nullable BiPredicate<Integer, Integer> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4626,7 +4805,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexed(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action, @Nullable BiPredicate<Integer, Long> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4660,7 +4839,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexed(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action, @Nullable BiPredicate<Integer, Short> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4694,7 +4873,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void reverseForEachIndexed(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action, @Nullable BiPredicate<Integer, ? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4728,7 +4907,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexedBreakable(@Nullable boolean[] array, @Nullable BiFunction<Integer, Boolean, Boolean> action, @Nullable BiPredicate<Integer, Boolean> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4762,7 +4941,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexedBreakable(@Nullable byte[] array, @Nullable BiFunction<Integer, Byte, Boolean> action, @Nullable BiPredicate<Integer, Byte> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4796,7 +4975,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexedBreakable(@Nullable char[] array, @Nullable BiFunction<Integer, Character, Boolean> action, @Nullable BiPredicate<Integer, Character> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4830,7 +5009,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexedBreakable(@Nullable double[] array, @Nullable BiFunction<Integer, Double, Boolean> action, @Nullable BiPredicate<Integer, Double> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4864,7 +5043,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexedBreakable(@Nullable float[] array, @Nullable BiFunction<Integer, Float, Boolean> action, @Nullable BiPredicate<Integer, Float> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4898,7 +5077,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexedBreakable(@Nullable int[] array, @Nullable BiFunction<Integer, Integer, Boolean> action, @Nullable BiPredicate<Integer, Integer> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4932,7 +5111,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexedBreakable(@Nullable long[] array, @Nullable BiFunction<Integer, Long, Boolean> action, @Nullable BiPredicate<Integer, Long> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -4966,7 +5145,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static void reverseForEachIndexedBreakable(@Nullable short[] array, @Nullable BiFunction<Integer, Short, Boolean> action, @Nullable BiPredicate<Integer, Short> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -5000,7 +5179,7 @@ public abstract class ArrayUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void reverseForEachIndexedBreakable(@Nullable E[] array, @Nullable BiFunction<Integer, ? super E, Boolean> action, @Nullable BiPredicate<Integer, ? super E> filter) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return;
         }
         int length = array.length;
@@ -5024,7 +5203,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Boolean reverseForEachIndexedHeaded(@Nullable boolean[] array, @Nullable BiConsumer<Integer, Boolean> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5047,7 +5226,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Byte reverseForEachIndexedHeaded(@Nullable byte[] array, @Nullable BiConsumer<Integer, Byte> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5070,7 +5249,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Character reverseForEachIndexedHeaded(@Nullable char[] array, @Nullable BiConsumer<Integer, Character> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5093,7 +5272,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Double reverseForEachIndexedHeaded(@Nullable double[] array, @Nullable BiConsumer<Integer, Double> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5116,7 +5295,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Float reverseForEachIndexedHeaded(@Nullable float[] array, @Nullable BiConsumer<Integer, Float> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5139,7 +5318,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Integer reverseForEachIndexedHeaded(@Nullable int[] array, @Nullable BiConsumer<Integer, Integer> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5162,7 +5341,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Long reverseForEachIndexedHeaded(@Nullable long[] array, @Nullable BiConsumer<Integer, Long> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5185,7 +5364,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Short reverseForEachIndexedHeaded(@Nullable short[] array, @Nullable BiConsumer<Integer, Short> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5208,7 +5387,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> E reverseForEachIndexedHeaded(@Nullable E[] array, @Nullable BiConsumer<Integer, ? super E> action) {
-        if (ArrayUtils.isEmpty(array) || action == null) {
+        if (isEmpty(array) || action == null) {
             return null;
         }
         int length = array.length;
@@ -5568,7 +5747,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nonnull
     public static Stream<Boolean> stream(@Nullable boolean[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
+        return isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
     }
 
     /**
@@ -5582,7 +5761,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nonnull
     public static Stream<Byte> stream(@Nullable byte[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
+        return isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
     }
 
     /**
@@ -5596,7 +5775,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nonnull
     public static Stream<Character> stream(@Nullable char[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
+        return isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
     }
 
     /**
@@ -5610,7 +5789,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nonnull
     public static Stream<Double> stream(@Nullable double[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
+        return isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
     }
 
     /**
@@ -5624,7 +5803,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nonnull
     public static Stream<Float> stream(@Nullable float[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
+        return isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
     }
 
     /**
@@ -5638,7 +5817,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nonnull
     public static Stream<Integer> stream(@Nullable int[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
+        return isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
     }
 
     /**
@@ -5652,7 +5831,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nonnull
     public static Stream<Long> stream(@Nullable long[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
+        return isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
     }
 
     /**
@@ -5666,7 +5845,7 @@ public abstract class ArrayUtilsWraps {
      */
     @Nonnull
     public static Stream<Short> stream(@Nullable short[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
+        return isEmpty(array) ? Stream.empty() : StreamPlainWraps.stream(ArrayUtils.toObject(array));
     }
 
     /**
@@ -5681,7 +5860,7 @@ public abstract class ArrayUtilsWraps {
     @Nonnull
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> Stream<E> stream(@Nullable E[] array) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : Arrays.stream(array);
+        return isEmpty(array) ? Stream.empty() : Arrays.stream(array);
     }
 
     /**
@@ -5851,7 +6030,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean[] unionAll(@Nullable boolean[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
@@ -5876,7 +6055,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static byte[] unionAll(@Nullable byte[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
@@ -5901,7 +6080,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static char[] unionAll(@Nullable char[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
@@ -5926,7 +6105,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static double[] unionAll(@Nullable double[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
@@ -5951,7 +6130,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static float[] unionAll(@Nullable float[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
@@ -5976,7 +6155,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static int[] unionAll(@Nullable int[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
@@ -6001,7 +6180,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static long[] unionAll(@Nullable long[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
@@ -6026,7 +6205,7 @@ public abstract class ArrayUtilsWraps {
     @Nullable
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static short[] unionAll(@Nullable short[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();
@@ -6052,7 +6231,7 @@ public abstract class ArrayUtilsWraps {
     @SafeVarargs
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> E[] unionAll(@Nullable E[]... arrays) {
-        if (ArrayUtils.isEmpty(arrays)) {
+        if (isEmpty(arrays)) {
             return null;
         }
         int length = Arrays.stream(arrays).mapToInt(ArrayUtils::getLength).sum();

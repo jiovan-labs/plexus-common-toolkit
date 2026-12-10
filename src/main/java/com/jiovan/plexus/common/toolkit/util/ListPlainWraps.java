@@ -28,7 +28,6 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import jakarta.annotation.Nullable;
-import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -95,9 +94,8 @@ public abstract class ListPlainWraps {
      * @param items the items to potentially add
      */
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <E> void addAllIf(@Nullable List<? super E> target, int index, @Nullable BiPredicate<List<? super E>, E> filter, @Nullable E... items) {
-        if (target == null || ArrayUtils.isEmpty(items)) {
+        if (target == null || ArrayUtilsWraps.isEmpty(items)) {
             return;
         }
         int offset = index;

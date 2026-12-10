@@ -78,7 +78,7 @@ public abstract class EnumPlainWraps {
      */
     @Nullable
     public static <E extends Enum<E>> E ofName(@Nullable Class<E> enumClazz, @Nullable String name, @Nullable E defaultValue) {
-        return (enumClazz == null || ArrayUtils.isEmpty(enumClazz.getEnumConstants())) ? defaultValue : Arrays.stream(enumClazz.getEnumConstants()).filter(item -> Objects.equals(item.name(), name)).findFirst().orElse(defaultValue);
+        return (enumClazz == null || ArrayUtilsWraps.isEmpty(enumClazz.getEnumConstants())) ? defaultValue : Arrays.stream(enumClazz.getEnumConstants()).filter(item -> Objects.equals(item.name(), name)).findFirst().orElse(defaultValue);
     }
 
     /**
@@ -105,6 +105,6 @@ public abstract class EnumPlainWraps {
      */
     @Nullable
     public static <E extends Enum<E>> E ofNameIgnoreCase(@Nullable Class<E> enumClazz, @Nullable String name, @Nullable E defaultValue) {
-        return (enumClazz == null || ArrayUtils.isEmpty(enumClazz.getEnumConstants())) ? defaultValue : Arrays.stream(enumClazz.getEnumConstants()).filter(item -> StringUtilsWraps.equalsIgnoreCase(item.name(), name)).findFirst().orElse(defaultValue);
+        return (enumClazz == null || ArrayUtilsWraps.isEmpty(enumClazz.getEnumConstants())) ? defaultValue : Arrays.stream(enumClazz.getEnumConstants()).filter(item -> StringUtilsWraps.equalsIgnoreCase(item.name(), name)).findFirst().orElse(defaultValue);
     }
 }

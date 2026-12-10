@@ -127,7 +127,7 @@ public abstract class CharUtilsWraps {
      */
     @Nullable
     public static String toString(@Nullable char... chars) {
-        if (ArrayUtils.isEmpty(chars)) {
+        if (ArrayUtilsWraps.isEmpty(chars)) {
             return null;
         }
         StringBuilder builder = new StringBuilder();
@@ -143,9 +143,8 @@ public abstract class CharUtilsWraps {
      * @return the String array, or null if input is empty
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static String[] toStringArray(@Nullable char... chars) {
-        if (ArrayUtils.isEmpty(chars)) {
+        if (ArrayUtilsWraps.isEmpty(chars)) {
             return null;
         }
         String[] result = new String[ArrayUtils.getLength(chars)];
@@ -162,7 +161,7 @@ public abstract class CharUtilsWraps {
      */
     @Nullable
     public static List<String> toStringList(@Nullable char... chars) {
-        if (ArrayUtils.isEmpty(chars)) {
+        if (ArrayUtilsWraps.isEmpty(chars)) {
             return null;
         }
         List<String> result = new ArrayList<>(ArrayUtils.getLength(chars));
@@ -179,7 +178,7 @@ public abstract class CharUtilsWraps {
      */
     @Nullable
     public static Set<String> toStringSet(@Nullable char... chars) {
-        if (ArrayUtils.isEmpty(chars)) {
+        if (ArrayUtilsWraps.isEmpty(chars)) {
             return null;
         }
         Set<String> result = new LinkedHashSet<>(ArrayUtils.getLength(chars));

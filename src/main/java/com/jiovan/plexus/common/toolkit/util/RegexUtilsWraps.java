@@ -1218,7 +1218,7 @@ public abstract class RegexUtilsWraps {
      * @return the result, or null when it is unavailable
      */
     public static String removeAll(@Nullable String text, char... characters) {
-        if (StringUtils.isEmpty(text) || ArrayUtils.isEmpty(characters)) {
+        if (StringUtils.isEmpty(text) || ArrayUtilsWraps.isEmpty(characters)) {
             return text;
         }
         Set<String> regexes = new LinkedHashSet<>();

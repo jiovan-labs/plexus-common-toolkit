@@ -380,7 +380,7 @@ public abstract class ObjectUtilsWraps {
         int length = ArrayUtilsWraps.getLength(source);
         E[] result = (E[]) Array.newInstance(componentType, length);
         ArrayUtilsWraps.forEachObjectIndexed(source, (index, item) -> result[index] = castAs(item, componentType));
-        return ArrayUtils.isEmpty(result) ? defaultValue : result;
+        return ArrayUtilsWraps.isEmpty(result) ? defaultValue : result;
     }
 
     /**

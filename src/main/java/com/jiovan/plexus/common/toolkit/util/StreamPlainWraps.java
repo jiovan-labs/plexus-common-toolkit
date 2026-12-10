@@ -26,7 +26,6 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import org.apache.commons.lang3.ArrayUtils;
 import com.jiovan.plexus.common.toolkit.iterator.ArrayIterator;
 import com.jiovan.plexus.common.toolkit.iterator.EnumerationIterator;
 
@@ -93,7 +92,7 @@ public abstract class StreamPlainWraps {
      */
     @Nonnull
     public static <E> Stream<E> stream(@Nullable E[] array, boolean parallel) {
-        return ArrayUtils.isEmpty(array) ? Stream.empty() : StreamSupport.stream(Spliterators.spliteratorUnknownSize(new ArrayIterator<>(array), Spliterator.ORDERED), parallel);
+        return ArrayUtilsWraps.isEmpty(array) ? Stream.empty() : StreamSupport.stream(Spliterators.spliteratorUnknownSize(new ArrayIterator<>(array), Spliterator.ORDERED), parallel);
     }
 
     /**

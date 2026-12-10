@@ -22,6 +22,7 @@ import jakarta.annotation.Nullable;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.WordUtils;
+import com.jiovan.plexus.common.toolkit.util.ArrayUtilsWraps;
 import com.jiovan.revival.pinyin4j.PinyinHelper;
 import com.jiovan.revival.pinyin4j.format.HanyuPinyinCaseType;
 import com.jiovan.revival.pinyin4j.format.HanyuPinyinOutputFormat;
@@ -272,7 +273,7 @@ public abstract class ChinesePinyinUtils {
                 continue;
             }
             String[] sections = PinyinHelper.toHanyuPinyinStringArray(inputChar, format);
-            if (ArrayUtils.isEmpty(sections)) {
+            if (ArrayUtilsWraps.isEmpty(sections)) {
                 continue;
             }
             if (callback == null) {

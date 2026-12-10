@@ -186,9 +186,8 @@ public abstract class NumberUtilsWraps {
      */
     @Nullable
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <T extends Number & Comparable<? super T>> T firstBetween(@Nullable T startValue, @Nullable T endValue, boolean includeStart, boolean includeEnd, @Nullable T... values) {
-        if (ArrayUtils.isEmpty(values)) {
+        if (ArrayUtilsWraps.isEmpty(values)) {
             return null;
         }
         return Arrays.stream(values).filter(value -> NumberUtilsWraps.between(value, startValue, endValue, includeStart, includeEnd)).findFirst().orElse(null);
@@ -203,9 +202,8 @@ public abstract class NumberUtilsWraps {
      */
     @Nullable
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <T extends Number & Comparable<? extends Number>> T firstNegative(@Nullable T... values) {
-        if (ArrayUtils.isEmpty(values)) {
+        if (ArrayUtilsWraps.isEmpty(values)) {
             return null;
         }
         return Arrays.stream(values).filter(NumberUtilsWraps::isNegative).findFirst().orElse(null);
@@ -220,9 +218,8 @@ public abstract class NumberUtilsWraps {
      */
     @Nullable
     @SafeVarargs
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static <T extends Number & Comparable<? extends Number>> T firstPositive(@Nullable T... values) {
-        if (ArrayUtils.isEmpty(values)) {
+        if (ArrayUtilsWraps.isEmpty(values)) {
             return null;
         }
         return Arrays.stream(values).filter(NumberUtilsWraps::isPositive).findFirst().orElse(null);

@@ -43,10 +43,9 @@ public abstract class ClassLoaderWraps {
      * @return the names of the loaded libraries within the classloader
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static String[] getLoadedLibraryNames(@Nullable ClassLoader loader, boolean extension) {
         String[] names = getLoadedLibraryPathnames(loader);
-        if (ArrayUtils.isEmpty(names)) {
+        if (ArrayUtilsWraps.isEmpty(names)) {
             return null;
         }
         return Arrays.stream(names).map(item -> extension ? FilenameUtils.getName(item) : FilenameUtils.getBaseName(item)).toArray(String[]::new);
@@ -61,10 +60,9 @@ public abstract class ClassLoaderWraps {
      * @return the paths of the loaded libraries within the classloader
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static String[] getLoadedLibraryPaths(@Nullable ClassLoader loader, boolean separator) {
         String[] pathnames = getLoadedLibraryPathnames(loader);
-        if (ArrayUtils.isEmpty(pathnames)) {
+        if (ArrayUtilsWraps.isEmpty(pathnames)) {
             return null;
         }
         return Arrays.stream(pathnames).map(item -> separator ? FilenameUtils.getPath(item) : FilenameUtils.getPathNoEndSeparator(item)).distinct().toArray(String[]::new);

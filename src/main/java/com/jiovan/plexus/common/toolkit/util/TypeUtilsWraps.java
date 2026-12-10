@@ -153,11 +153,11 @@ public abstract class TypeUtilsWraps {
      * @return {@code true} if the wrapper has matching generic type parameters, {@code false} otherwise
      */
     public boolean isGenericParameterizedWrapper(@Nullable Class<?> wrapper, @Nullable Type... parameters) {
-        if (wrapper == null || ArrayUtils.isEmpty(parameters)) {
+        if (wrapper == null || ArrayUtilsWraps.isEmpty(parameters)) {
             return false;
         }
         Type[] actualTypes = getGenericParameterTypes(wrapper);
-        return ArrayUtils.isNotEmpty(actualTypes) && Arrays.equals(actualTypes, parameters);
+        return ArrayUtilsWraps.isNotEmpty(actualTypes) && Arrays.equals(actualTypes, parameters);
     }
 
     /**

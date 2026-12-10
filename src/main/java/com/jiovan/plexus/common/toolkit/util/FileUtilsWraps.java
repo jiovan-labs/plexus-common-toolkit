@@ -853,7 +853,7 @@ public abstract class FileUtilsWraps {
      */
     @Nonnull
     public static Stream<File> streamFiles(@Nullable File directory, boolean recursive, @Nullable String... extensions) {
-        if (directory == null || ArrayUtils.isEmpty(extensions)) {
+        if (directory == null || ArrayUtilsWraps.isEmpty(extensions)) {
             return Stream.empty();
         }
         try {
@@ -956,9 +956,8 @@ public abstract class FileUtilsWraps {
      *
      * @return the result of the operation
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean writeByteArray(@Nullable File file, @Nullable byte[] data, boolean append) {
-        if (file == null || ArrayUtils.isEmpty(data)) {
+        if (file == null || ArrayUtilsWraps.isEmpty(data)) {
             return false;
         }
         try {
@@ -995,7 +994,7 @@ public abstract class FileUtilsWraps {
      * @return the result of the operation
      */
     public static boolean writeByteArray(@Nullable File file, @Nullable byte[] data, int offset, int length, boolean append) {
-        if (file == null || ArrayUtils.isEmpty(data) || offset < 0 || length <= 0) {
+        if (file == null || ArrayUtilsWraps.isEmpty(data) || offset < 0 || length <= 0) {
             return false;
         }
         try {

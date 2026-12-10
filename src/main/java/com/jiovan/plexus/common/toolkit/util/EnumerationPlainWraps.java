@@ -598,9 +598,8 @@ public abstract class EnumerationPlainWraps {
      *
      * @return the maximum size, or 0 if no enumerations are provided
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static int maxSize(@Nullable Enumeration<?>... enumerations) {
-        return ArrayUtils.isEmpty(enumerations) ? 0 : Arrays.stream(enumerations).mapToInt(EnumerationPlainWraps::size).max().orElse(0);
+        return ArrayUtilsWraps.isEmpty(enumerations) ? 0 : Arrays.stream(enumerations).mapToInt(EnumerationPlainWraps::size).max().orElse(0);
     }
 
     /**
@@ -610,9 +609,8 @@ public abstract class EnumerationPlainWraps {
      *
      * @return the total number of elements across all enumerations, or 0 if no enumerations are provided
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static int sumSize(@Nullable Enumeration<?>... enumerations) {
-        return ArrayUtils.isEmpty(enumerations) ? 0 : Arrays.stream(enumerations).mapToInt(EnumerationPlainWraps::size).sum();
+        return ArrayUtilsWraps.isEmpty(enumerations) ? 0 : Arrays.stream(enumerations).mapToInt(EnumerationPlainWraps::size).sum();
     }
 
     /**

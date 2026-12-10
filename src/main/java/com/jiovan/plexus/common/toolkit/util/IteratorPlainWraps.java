@@ -674,9 +674,8 @@ public abstract class IteratorPlainWraps {
      *
      * @return the greatest size, or zero when no sources are provided
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static int maxSize(@Nullable Iterator<?>... iterators) {
-        return ArrayUtils.isEmpty(iterators) ? 0 : Arrays.stream(iterators).mapToInt(IteratorPlainWraps::size).max().orElse(0);
+        return ArrayUtilsWraps.isEmpty(iterators) ? 0 : Arrays.stream(iterators).mapToInt(IteratorPlainWraps::size).max().orElse(0);
     }
 
     /**
@@ -686,9 +685,8 @@ public abstract class IteratorPlainWraps {
      *
      * @return the combined size of all sources
      */
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static int sumSize(@Nullable Iterator<?>... iterators) {
-        return ArrayUtils.isEmpty(iterators) ? 0 : Arrays.stream(iterators).mapToInt(IteratorPlainWraps::size).sum();
+        return ArrayUtilsWraps.isEmpty(iterators) ? 0 : Arrays.stream(iterators).mapToInt(IteratorPlainWraps::size).sum();
     }
 
     /**

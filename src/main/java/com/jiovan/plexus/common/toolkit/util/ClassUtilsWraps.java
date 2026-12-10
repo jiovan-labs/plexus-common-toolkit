@@ -265,9 +265,8 @@ public abstract class ClassUtilsWraps {
      * @see org.apache.commons.lang3.ClassUtils#toClass
      */
     @Nullable
-    @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static Class<?>[] getObjectClasses(@Nullable Object... objects) {
-        if (ArrayUtils.isEmpty(objects)) {
+        if (ArrayUtilsWraps.isEmpty(objects)) {
             return null;
         }
         int length = ArrayUtils.getLength(objects);
@@ -310,7 +309,7 @@ public abstract class ClassUtilsWraps {
             } else {
                 String[] packages = StringUtils.split(name, CharVariantConst.DOT);
                 String[] subtraction = ArrayUtils.subarray(packages, 0, ArrayUtils.getLength(packages) - subtracts);
-                return ArrayUtils.isEmpty(subtraction) ? null : StringUtils.join(subtraction, CharVariantConst.SLASH);
+                return ArrayUtilsWraps.isEmpty(subtraction) ? null : StringUtils.join(subtraction, CharVariantConst.SLASH);
             }
         }
         return null;
@@ -652,7 +651,7 @@ public abstract class ClassUtilsWraps {
      */
     @SuppressWarnings({"DataFlowIssue", "RedundantSuppression"})
     public static boolean isAssignableValue(@Nullable Class<?>[] superclasses, @Nullable Object[] subObjects) {
-        if (ArrayUtils.isEmpty(superclasses) && ArrayUtils.isEmpty(subObjects)) {
+        if (ArrayUtilsWraps.isEmpty(superclasses) && ArrayUtilsWraps.isEmpty(subObjects)) {
             return true;
         }
         if (!ArrayUtils.isSameLength(superclasses, subObjects)) {
