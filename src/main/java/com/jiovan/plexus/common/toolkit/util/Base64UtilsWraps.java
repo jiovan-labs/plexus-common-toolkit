@@ -33,6 +33,7 @@ import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang3.StringUtils;
 import com.jiovan.plexus.common.toolkit.constant.CharVariantConst;
 import com.jiovan.plexus.common.toolkit.constant.RegexVariantConst;
+import com.jiovan.plexus.common.toolkit.constant.StringVariantConst;
 import com.jiovan.plexus.common.toolkit.model.BufferedImageModel;
 
 
@@ -46,6 +47,27 @@ import com.jiovan.plexus.common.toolkit.model.BufferedImageModel;
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public abstract class Base64UtilsWraps {
     private static final Pattern IMAGE_PATTERN = Pattern.compile(RegexVariantConst.BASE64_IMAGE, Pattern.CASE_INSENSITIVE);
+
+    /**
+     * Decodes a Base64 encoded string or data URI to bytes.
+     * <p>
+     * When the text starts with a {@code data:} URI prefix, only the part after the first comma is decoded.
+     *
+     * @param text the Base64 encoded string, optionally with a data URI prefix
+     *
+     * @return decoded bytes, or {@code null} if the input is empty or has no Base64 payload
+     */
+    @Nullable
+    public static byte[] decodeToBytes(@Nullable String text) {
+        if (StringUtils.isEmpty(text)) {
+            return null;
+        }
+        String base64 = StringUtilsWraps.startsWithIgnoreCase(text, StringVariantConst.DATA_COLON) ? StringUtils.substringAfter(text, CharVariantConst.COMMA) : text;
+        if (StringUtils.isEmpty(base64)) {
+            return null;
+        }
+        return Base64.decodeBase64(base64);
+    }
 
     /**
      * Decode Base64 encoded string to UTF-8 string.
