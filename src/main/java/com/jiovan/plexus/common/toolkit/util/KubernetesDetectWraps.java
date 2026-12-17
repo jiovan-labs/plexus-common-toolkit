@@ -18,7 +18,7 @@ package com.jiovan.plexus.common.toolkit.util;
 
 
 import java.io.File;
-import org.apache.commons.lang3.SystemUtils;
+import org.apache.commons.lang3.StringUtils;
 
 
 /**
@@ -30,7 +30,6 @@ import org.apache.commons.lang3.SystemUtils;
 public abstract class KubernetesDetectWraps {
     private static final String KUBERNETES_SERVICE_HOST = "KUBERNETES_SERVICE_HOST";    // $NON-NLS-1$
     private static final String KUBERNETES_SERVICE_PORT = "KUBERNETES_SERVICE_PORT";    // $NON-NLS-1$
-    private static final String KUBERNETES_PORT = "KUBERNETES_PORT";    // $NON-NLS-1$
     private static final String SERVICE_ACCOUNT_PATH = "/var/run/secrets/kubernetes.io/serviceaccount";    // $NON-NLS-1$
     private static final String SERVICE_ACCOUNT_TOKEN = SERVICE_ACCOUNT_PATH + "/token";    // $NON-NLS-1$
     private static final String SERVICE_ACCOUNT_NAMESPACE = SERVICE_ACCOUNT_PATH + "/namespace";    // $NON-NLS-1$
@@ -41,7 +40,7 @@ public abstract class KubernetesDetectWraps {
      * @return true if running in Kubernetes, false otherwise
      */
     public static boolean isInKubernetes() {
-        return checkContainerEnvVars() || checkServiceAccount();
+        return checkKubernetesEnvVars() || checkServiceAccount();
     }
 
     /**
@@ -50,7 +49,8 @@ public abstract class KubernetesDetectWraps {
      * @return Kubernetes service host or null if not available
      */
     public static String getKubernetesHost() {
-        return SystemUtils.getEnvironmentVariable(KUBERNETES_SERVICE_HOST, null);
+        String host = EnvVariableWraps.getVariable(KUBERNETES_SERVICE_HOST);
+        return StringUtils.isBlank(host) ? null : host;
     }
 
     /**
@@ -59,17 +59,15 @@ public abstract class KubernetesDetectWraps {
      * @return Kubernetes service port or null if not available
      */
     public static String getKubernetesPort() {
-        return SystemUtils.getEnvironmentVariable(KUBERNETES_SERVICE_PORT, null);
+        String port = EnvVariableWraps.getVariable(KUBERNETES_SERVICE_PORT);
+        return StringUtils.isBlank(port) ? null : port;
     }
 
     /**
-     * Check for Kubernetes-specific environment variables
+     * Check the service host and port pair injected by Kubernetes
      */
-    private static boolean checkContainerEnvVars() {
-        String serviceHost = SystemUtils.getEnvironmentVariable(KUBERNETES_SERVICE_HOST, null);
-        String servicePort = SystemUtils.getEnvironmentVariable(KUBERNETES_SERVICE_PORT, null);
-        String kubernetesPort = SystemUtils.getEnvironmentVariable(KUBERNETES_PORT, null);
-        return StringUtilsWraps.anyNotBlank(serviceHost, servicePort, kubernetesPort);
+    private static boolean checkKubernetesEnvVars() {
+        return StringUtilsWraps.allNotBlank(EnvVariableWraps.getVariable(KUBERNETES_SERVICE_HOST), EnvVariableWraps.getVariable(KUBERNETES_SERVICE_PORT));
     }
 
     /**
@@ -77,11 +75,11 @@ public abstract class KubernetesDetectWraps {
      */
     private static boolean checkServiceAccount() {
         File serviceAccountDir = new File(SERVICE_ACCOUNT_PATH);
-        if (!serviceAccountDir.exists() || !serviceAccountDir.isDirectory()) {
+        if (!serviceAccountDir.isDirectory()) {
             return false;
         }
         File tokenFile = new File(SERVICE_ACCOUNT_TOKEN);
         File namespaceFile = new File(SERVICE_ACCOUNT_NAMESPACE);
-        return tokenFile.exists() || namespaceFile.exists();
+        return tokenFile.isFile() || namespaceFile.isFile();
     }
 }

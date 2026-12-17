@@ -24,14 +24,14 @@ import org.apache.commons.lang3.SystemUtils;
 
 
 /**
- * Utilities for {@link org.apache.commons.lang3.SystemUtils}
+ * Utilities for environment variables
  *
  * @author David Hsing
  *
  * @see org.apache.commons.lang3.SystemUtils
  */
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
-public abstract class SystemUtilsWraps {
+public abstract class EnvVariableWraps {
     /**
      * Checks whether all given environment variables exist
      *
@@ -51,7 +51,7 @@ public abstract class SystemUtilsWraps {
      * @return {@code true} if all variables exist and collection is not empty, {@code false} otherwise
      */
     public static boolean existsAllVariables(@Nullable Collection<? extends CharSequence> variables) {
-        return CollectionPlainWraps.isNotEmpty(variables) && variables.stream().allMatch(SystemUtilsWraps::existsVariable);
+        return CollectionPlainWraps.isNotEmpty(variables) && variables.stream().allMatch(EnvVariableWraps::existsVariable);
     }
 
     /**
@@ -73,7 +73,7 @@ public abstract class SystemUtilsWraps {
      * @return {@code true} if any variable exists and collection is not empty, {@code false} otherwise
      */
     public static boolean existsAnyVariables(@Nullable Collection<? extends CharSequence> variables) {
-        return CollectionPlainWraps.isNotEmpty(variables) && variables.stream().anyMatch(SystemUtilsWraps::existsVariable);
+        return CollectionPlainWraps.isNotEmpty(variables) && variables.stream().anyMatch(EnvVariableWraps::existsVariable);
     }
 
     /**

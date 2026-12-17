@@ -65,13 +65,6 @@ public abstract class OshiDetectWraps {
 
     private static final SystemInfo SYSTEM_INFO = new SystemInfo();
 
-    /**
-     * Check if current process is running inside a container (Docker or Kubernetes)
-     */
-    private static boolean isInContainer() {
-        return DockerDetectWraps.isInDocker() || KubernetesDetectWraps.isInKubernetes();
-    }
-
     // ========================================================================
     // CPU Serial Numbers
     // ========================================================================
@@ -86,7 +79,7 @@ public abstract class OshiDetectWraps {
      */
     @Nonnull
     public static List<String> getCpuSerials() {
-        if (isInContainer()) {
+        if (VirtualContainerWraps.isInContainer()) {
             List<String> hostSerials = detectCpuSerialsFromHost();
             if (CollectionPlainWraps.isNotEmpty(hostSerials)) {
                 return hostSerials;
@@ -153,7 +146,7 @@ public abstract class OshiDetectWraps {
      */
     @Nonnull
     public static List<String> getBaseboardSerials() {
-        if (isInContainer()) {
+        if (VirtualContainerWraps.isInContainer()) {
             List<String> serials = detectBaseboardSerialsFromHost();
             if (CollectionPlainWraps.isNotEmpty(serials)) {
                 return serials;
@@ -210,7 +203,7 @@ public abstract class OshiDetectWraps {
      */
     @Nonnull
     public static List<String> getMacAddresses() {
-        if (isInContainer()) {
+        if (VirtualContainerWraps.isInContainer()) {
             List<String> hostMacs = detectMacAddressesFromHost();
             if (CollectionPlainWraps.isNotEmpty(hostMacs)) {
                 return hostMacs;
@@ -291,7 +284,7 @@ public abstract class OshiDetectWraps {
      */
     @Nonnull
     public static List<String> getDiskSerials() {
-        if (isInContainer()) {
+        if (VirtualContainerWraps.isInContainer()) {
             List<String> hostSerials = detectDiskSerialsFromHost();
             if (CollectionPlainWraps.isNotEmpty(hostSerials)) {
                 return hostSerials;

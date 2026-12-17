@@ -62,6 +62,22 @@ public abstract class FilePlainWraps {
     private static final long TB = GB * 1024L;
 
     /**
+     * Checks whether any line of the given file contains any of the keywords, ignoring case.
+     *
+     * @param path The path of the file to scan
+     * @param keywords The keywords to look for
+     *
+     * @return true when any keyword was found, false otherwise
+     */
+    public static boolean containsAnyIgnoreCase(@Nullable Path path, @Nullable CharSequence... keywords) {
+        try (Stream<String> lines = lines(path)) {
+            return lines != null && lines.anyMatch(line -> StringUtilsWraps.containsAnyIgnoreCase(line, keywords));
+        } catch (Exception ignored) {
+        }
+        return false;
+    }
+
+    /**
      * Checks whether the path is hidden.
      *
      * @param path The path
@@ -77,62 +93,6 @@ public abstract class FilePlainWraps {
         } catch (Exception ignored) {
         }
         return false;
-    }
-
-    /**
-     * Returns the size of the given file.
-     *
-     * @param path The path
-     *
-     * @return the file size in bytes, or zero when it cannot be determined
-     */
-    public static long size(@Nullable Path path) {
-        if (path == null) {
-            return 0L;
-        }
-        try {
-            return Files.size(path);
-        } catch (Exception ignored) {
-        }
-        return 0L;
-    }
-
-    /**
-     * Returns the file size as a human-readable string.
-     *
-     * @param path The path
-     *
-     * @return a human-readable size string
-     */
-    public static String sizeToHumanReadable(@Nullable Path path) {
-        return sizeToHumanReadable(size(path));
-    }
-
-    /**
-     * Format bytes into a human-readable string (e.g., 1.5 GB, 256 MB, 1024 KB).
-     *
-     * @param bytes the number of bytes
-     *
-     * @return formatted string with appropriate unit, or "0 B" if bytes is 0 or negative
-     */
-    @Nonnull
-    public static String sizeToHumanReadable(long bytes) {
-        if (bytes <= 0) {
-            return "0 B";    // $NON-NLS-1$
-        }
-        if (bytes < KB) {
-            return String.format("%d B", bytes);    // $NON-NLS-1$
-        }
-        if (bytes < MB) {
-            return String.format("%.2f KB", bytes / (double) KB);    // $NON-NLS-1$
-        }
-        if (bytes < GB) {
-            return String.format("%.2f MB", bytes / (double) MB);    // $NON-NLS-1$
-        }
-        if (bytes < TB) {
-            return String.format("%.2f GB", bytes / (double) GB);    // $NON-NLS-1$
-        }
-        return String.format("%.2f TB", bytes / (double) TB);    // $NON-NLS-1$
     }
 
     /**
@@ -214,6 +174,62 @@ public abstract class FilePlainWraps {
         } catch (Exception ignored) {
         }
         return null;
+    }
+
+    /**
+     * Returns the size of the given file.
+     *
+     * @param path The path
+     *
+     * @return the file size in bytes, or zero when it cannot be determined
+     */
+    public static long size(@Nullable Path path) {
+        if (path == null) {
+            return 0L;
+        }
+        try {
+            return Files.size(path);
+        } catch (Exception ignored) {
+        }
+        return 0L;
+    }
+
+    /**
+     * Returns the file size as a human-readable string.
+     *
+     * @param path The path
+     *
+     * @return a human-readable size string
+     */
+    public static String sizeToHumanReadable(@Nullable Path path) {
+        return sizeToHumanReadable(size(path));
+    }
+
+    /**
+     * Format bytes into a human-readable string (e.g., 1.5 GB, 256 MB, 1024 KB).
+     *
+     * @param bytes the number of bytes
+     *
+     * @return formatted string with appropriate unit, or "0 B" if bytes is 0 or negative
+     */
+    @Nonnull
+    public static String sizeToHumanReadable(long bytes) {
+        if (bytes <= 0) {
+            return "0 B";    // $NON-NLS-1$
+        }
+        if (bytes < KB) {
+            return String.format("%d B", bytes);    // $NON-NLS-1$
+        }
+        if (bytes < MB) {
+            return String.format("%.2f KB", bytes / (double) KB);    // $NON-NLS-1$
+        }
+        if (bytes < GB) {
+            return String.format("%.2f MB", bytes / (double) MB);    // $NON-NLS-1$
+        }
+        if (bytes < TB) {
+            return String.format("%.2f GB", bytes / (double) GB);    // $NON-NLS-1$
+        }
+        return String.format("%.2f TB", bytes / (double) TB);    // $NON-NLS-1$
     }
 
     /**
