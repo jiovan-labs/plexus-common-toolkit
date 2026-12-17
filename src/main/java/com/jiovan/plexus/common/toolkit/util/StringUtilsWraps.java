@@ -1205,7 +1205,7 @@ public abstract class StringUtilsWraps {
      */
     @Nullable
     public static String encodeToString(@Nullable byte[] bytes, @Nullable CharSequence charset) {
-        if (ArrayUtilsWraps.isEmpty(bytes) || CharsetPlainWraps.isNotSupported(charset)) {
+        if (ArrayUtilsWraps.isEmpty(bytes) || StringUtils.isBlank(charset) || CharsetPlainWraps.isNotSupported(charset)) {
             return null;
         }
         return StringUtils.toEncodedString(bytes, Charset.forName(charset.toString()));
